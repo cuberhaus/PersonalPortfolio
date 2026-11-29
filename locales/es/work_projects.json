@@ -2,7 +2,8 @@
   "0": {
     "title": "Detección de Anomalías con IA Física",
     "company": "Horse",
-    "description": "El primer proyecto de IA Física entregado a nivel mundial en Deloitte. Construido sobre NVIDIA Omniverse, Isaac Sim y el stack Metropolis (DeepStream, TAO, Triton) para detectar anomalías de fabricación en líneas de producción de motores en vivo y en tiempo real, además de un gemelo digital del almacén con seguimiento de paquetes por cámara.",
+    "role": "Ingeniero de IA y ML / Líder de equipo en Deloitte",
+    "description": "Lideré un equipo de seis personas en el primer proyecto de IA Física de Deloitte para HORSE: detección de anomalías en tiempo real en líneas de producción de motores en funcionamiento y un gemelo digital del almacén con seguimiento por cámara. También desplegué y personalicé el blueprint de Video Search and Summarization (VSS) de NVIDIA para revisar vídeo del almacén con RAG vectorial y en grafo.",
     "tags": {
       "0": "IA Física",
       "1": "NVIDIA Omniverse",
@@ -15,7 +16,8 @@
   "1": {
     "title": "Plataforma E2E de Emparejamiento de Talento IA",
     "company": "Gobierno de Aragón",
-    "description": "Software integral que analiza currículums en PDF, los estandariza en JSON estructurado y los indexa en una base de datos RAG. Permite realizar búsquedas semánticas para encontrar los mejores candidatos para una oferta de trabajo y viceversa.",
+    "role": "Ingeniero de IA y ML en Deloitte",
+    "description": "Desarrollé, en un equipo de diez personas, una plataforma de IA en producción para el Gobierno de Aragón: transformamos currículums en PDF en JSON estructurado e indexamos 10.000 currículums para emparejar candidatos y ofertas mediante RAG y búsqueda vectorial.",
     "tags": {
       "0": "LLMs",
       "1": "RAG",

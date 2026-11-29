@@ -199,6 +199,14 @@ describe('Work projects data', () => {
     assertLocaleParity('work_projects', data, translations);
   });
 
+  it('every project has a translated role in each locale', () => {
+    for (const locale of LOCALES) {
+      for (const project of Object.values(translations[locale])) {
+        expect(project.role.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('every project has title, company, description and tags per locale', () => {
     for (const locale of LOCALES) {
       const flat = flattenForLocale(data, locale, translations[locale]) as Array<{
