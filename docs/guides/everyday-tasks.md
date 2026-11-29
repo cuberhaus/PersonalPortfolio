@@ -87,9 +87,10 @@ local certificate PDFs, copy the file to `public/certifications/` and use a
 
 ## 4. Adding a new work project
 
-**Edit:** [src/data/work_projects.json](../../src/data/work_projects.json) +
-`.es.json` + `.ca.json`. Shape: `identity.{role, icon, link, fallback?}`,
-`copy.{en,es,ca}.{title, company, description, tags[]}`.
+**Edit:** append an identity row with `role` (English fallback), `icon`, `link`,
+and optional `fallback` to [src/data/work_projects.json](../../src/data/work_projects.json).
+Add the matching positional entry with `title`, `company`, translated `role`,
+`description`, and `tags` to `locales/{en,es,ca}/work_projects.json`.
 
 **Notes:** `link` typically points to a press release or public artifact;
 `fallback` is the local snapshot under `public/`. `icon` is one of the icon

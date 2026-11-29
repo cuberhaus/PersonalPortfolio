@@ -1,11 +1,11 @@
 {
   "0": {
     "title": "Bachelor's Thesis — Polyp Detection",
-    "description": "Bachelor's thesis on detecting polyps in colonoscopy images with deep learning, using CycleGAN and SPADE to generate synthetic training data when real labels were scarce.",
-    "lead": "Train <strong>Faster R-CNN</strong>, <strong>RetinaNet</strong>, and <strong>SSD</strong> detectors on colonoscopy data, augmented with synthetic images from <strong>CycleGAN</strong> and <strong>SPADE</strong> generative models. Hyperparameter search via <strong>Optuna</strong> &amp; <strong>Ray Tune</strong>.",
+    "description": "Bachelor's thesis on polyp detection in colonoscopy images: a Faster R-CNN detector and an unsuccessful CycleGAN data-generation experiment.",
+    "lead": "Explore <strong>Faster R-CNN</strong> detection on colonoscopy images and the <strong>CycleGAN</strong> experiment, which did not produce usable training images. A later <strong>Stable Diffusion + LoRA</strong> follow-up has not yet been tested for improving detector accuracy.",
     "badge": "Deep Learning · Bachelor's Thesis · FIB-UPC",
     "metaTitle": "Bachelor's Thesis — Polyp Detection",
-    "metaDescription": "Bachelor's thesis on polyp detection in colonoscopy with deep learning, using CycleGAN and SPADE for synthetic data. Interactive PyTorch + Optuna demo."
+    "metaDescription": "Bachelor's thesis on polyp detection with Faster R-CNN and an unsuccessful CycleGAN experiment. Interactive PyTorch + Optuna demo."
   },
   "1": {
     "description": "Health-tracking app with an AI chatbot and computer vision assistance, built in Flutter and Django as a BitsXLaMarató 2023 finalist.",

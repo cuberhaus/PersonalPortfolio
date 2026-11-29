@@ -43,6 +43,26 @@ test.describe('Homepage tab order', () => {
   });
 });
 
+test('thesis detector table can be scrolled with the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.addInitScript(() => {
+    localStorage.setItem('design', 'wabisabi');
+    localStorage.setItem('theme', 'wabisabi-night');
+  });
+  await page.goto('/demos/tfg-polyps', { waitUntil: 'domcontentloaded' });
+
+  const region = page.getByRole('region', { name: 'Detection architectures' });
+  await expect(region).toBeVisible();
+  await expect(region).toHaveAttribute('tabindex', '0');
+  await expect
+    .poll(() => region.evaluate((el) => el.scrollWidth - el.clientWidth))
+    .toBeGreaterThan(0);
+  await region.focus();
+  await expect(region).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});
+
 test.describe('Enter-to-submit handlers', () => {
   // Pro2's gene-sequence input has `onKeyDown={(e) => e.key === 'Enter' &&
   // addSpecies()}`. Driving that path end-to-end through Playwright has

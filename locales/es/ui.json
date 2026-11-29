@@ -14,8 +14,8 @@
     "cvIncludePhoto": "Incluir retrato",
     "cvOtherVersions": "Otras versiones",
     "label": "Sobre mí",
-    "p1": "¡Hola! Soy Pol, Ingeniero Informático de Barcelona. Me gradué en la Facultat d'Informàtica de Barcelona (FIB) de la UPC y ahora trabajo como Ingeniero de IA y ML en Deloitte, donde paso la mayor parte de los días en la intersección de la IA, las plataformas de datos y la realidad algo caótica de hacerlas útiles.",
-    "p2": "Lo que realmente disfruto es construir: explorar herramientas nuevas, entender cómo encajan entre sí y ayudar a mi equipo a sacar adelante cosas de las que estemos orgullosos. Me importa más resolver el problema que usar el stack más de moda, aunque me alegra cuando ambas cosas coinciden.",
+    "p1": "¡Hola! Soy Pol, Ingeniero Informático de Barcelona. Me gradué en la Facultat d'Informàtica de Barcelona (FIB) de la UPC y ahora trabajo como Ingeniero de IA y ML y líder de equipo en Deloitte, donde paso la mayor parte de los días en la intersección de la IA, las plataformas de datos y la realidad algo caótica de hacerlas útiles.",
+    "p2": "Lo que realmente disfruto es construir: explorar herramientas nuevas, entender cómo encajan entre sí y ayudar a mi equipo a sacar adelante cosas de las que estemos orgullosos. Junto a un equipo, gané el primer puesto en el NVIDIA EMEA Physical AI Hackathon con un prototipo para coordinar robots de almacén en simulación. Me importa más resolver el problema que usar el stack más de moda, aunque me alegra cuando ambas cosas coinciden.",
     "p3": "Fuera del trabajo me suelen encontrar escalando, metido en un videojuego o fingiendo que mis atajos de Vim me hacen más rápido de lo que soy. Estas son algunas de las tecnologías con las que he trabajado últimamente:",
     "title": "Un poco sobre mí"
   },
@@ -101,7 +101,7 @@
   },
   "hero": {
     "cta": "Descargar CV",
-    "description": "Ingeniero de IA y ML en Deloitte, desde Barcelona. Convierto ideas en sistemas listos para producción, desde plataformas de datos en la nube hasta visión por computador e IA generativa.",
+    "description": "Ingeniero de IA y ML y líder técnico de equipo en Deloitte, Barcelona. Construyo sistemas de IA en producción, desde visión por computador en tiempo real y gemelos digitales hasta IA generativa y despliegue en la nube y en el edge.",
     "greeting": "Hola, soy",
     "secondary": "Ver mi trabajo",
     "tagline_1": "Construyo sistemas de IA y datos",

@@ -1,5 +1,5 @@
 {
-  "pipelineTitle": "Pipeline de Principio a Fin",
+  "pipelineTitle": "Experimentos del TFG",
   "thesis": "Trabajo de Fin de Grado · FIB-UPC",
   "pipelineSteps": [
     {
@@ -9,18 +9,18 @@
     },
     {
       "icon": "🎭",
-      "title": "CycleGAN / SPADE",
-      "desc": "Máscara → imágenes de pólipos sintéticas"
+      "title": "CycleGAN",
+      "desc": "La generación de imágenes desde máscaras no tuvo éxito"
     },
     {
       "icon": "📊",
-      "title": "Dataset aumentado",
-      "desc": "Datos de entrenamiento reales + generados"
+      "title": "Datos de detección",
+      "desc": "Imágenes reales y anotaciones"
     },
     {
       "icon": "🧠",
       "title": "Faster R-CNN",
-      "desc": "Entrenamiento de detección de objetos"
+      "desc": "Entrenado con imágenes de colonoscopia"
     },
     {
       "icon": "🔍",
@@ -59,18 +59,18 @@
   "forwardPass": "Pase hacia adelante de Faster R-CNN…",
   "nms": "NMS y post-procesamiento…",
   "complete": "Detección completa (mock del navegador)",
-  "cgTrans": "Traducción CycleGAN",
+  "cgTrans": "Experimento con CycleGAN",
   "unpaired": "Imagen a imagen no emparejada",
-  "cgDesc1": "CycleGAN aprende una traducción no emparejada ",
+  "cgDesc1": "El TFG probó CycleGAN para la traducción no emparejada ",
   "cgDesc2": "máscara ↔\ufe0e pólipo",
-  "cgDesc3": ". SPADE usa normalización espacial adaptativa para síntesis máscara → pólipo.",
+  "cgDesc3": ". El experimento de máscara a imagen falló; SPADE quedó como trabajo futuro.",
   "m2p": "Máscara → Pólipo",
   "p2m": "Pólipo → Máscara",
   "binMask": "Máscara binaria",
   "colFrame": "Frame de colonoscopia",
-  "genPolyp": "Pólipo generado",
-  "predMask": "Máscara predicha",
-  "cgNote": "Las ilustraciones son esquemáticas. Las salidas reales de CycleGAN son imágenes fotorrealistas.",
+  "genPolyp": "Resultado esquemático",
+  "predMask": "Máscara esquemática",
+  "cgNote": "Las ilustraciones son esquemáticas, no salidas del modelo. Aún no se ha evaluado si un trabajo posterior con Stable Diffusion + LoRA mejora la precisión del detector.",
   "detArch": "Arquitecturas de detección",
   "thModel": "Modelo",
   "thBackbone": "Backbone",
@@ -79,23 +79,23 @@
     {
       "name": "Faster R-CNN",
       "backbone": "ResNet-50 FPN",
-      "note": "Detector principal, mejores resultados"
+      "note": "Entrenado y evaluado en el TFG"
     },
     {
       "name": "RetinaNet",
       "backbone": "ResNet-50 FPN v2",
-      "note": "Basado en anclajes de una etapa"
+      "note": "Implementado; no se entrenó ni evaluó en el TFG"
     },
     {
       "name": "SSD Lite",
       "backbone": "MobileNet V3",
-      "note": "Ligero / móvil"
+      "note": "Implementado; no se entrenó ni evaluó en el TFG"
     }
   ],
   "links": "Dashboard local",
   "dashboard1": "El proyecto incluye un completo ",
   "dashboard2": "dashboard de React y FastAPI",
-  "dashboard3": " para exploración de modelos, HPO y aumento de datos generativo. Clona el repo y ejecuta ",
+  "dashboard3": " para exploración de modelos, HPO y experimentos generativos. Clona el repo y ejecuta ",
   "dashboard4": " en el directorio raíz.",
   "author": "Autor",
   "runLocal": "▸ Ejecutar el proyecto localmente",

@@ -14,8 +14,8 @@
     "cvIncludePhoto": "Include portrait",
     "cvOtherVersions": "Other versions",
     "label": "About",
-    "p1": "Hi! I'm Pol — a Computer Science Engineer from Barcelona. I graduated from UPC's Facultat d'Informàtica de Barcelona (FIB) and now work as an AI & ML Engineer at Deloitte, where most of my days are spent at the intersection of AI, data platforms, and the messy reality of making them useful.",
-    "p2": "What I actually enjoy is building stuff — exploring new tools, figuring out how they fit together, and helping my team ship things we're proud of. I care more about solving the problem than about picking the trendiest stack, though I'm happy when both line up.",
+    "p1": "Hi! I'm Pol — a Computer Science Engineer from Barcelona. I graduated from UPC's Facultat d'Informàtica de Barcelona (FIB) and now work as an AI & ML Engineer and team lead at Deloitte, where most of my days are spent at the intersection of AI, data platforms, and the messy reality of making them useful.",
+    "p2": "What I actually enjoy is building stuff — exploring new tools, figuring out how they fit together, and helping my team ship things we're proud of. My team won first place at the NVIDIA EMEA Physical AI Hackathon with a prototype for coordinating warehouse robots in simulation. I care more about solving the problem than about picking the trendiest stack, though I'm happy when both line up.",
     "p3": "Outside of work you'll usually find me climbing, deep in a videogame, or pretending my Vim keybindings make me faster than I really am. Here's some of the tech I've been using lately:",
     "title": "A bit about me"
   },
@@ -101,7 +101,7 @@
   },
   "hero": {
     "cta": "Download CV",
-    "description": "AI & ML Engineer at Deloitte, based in Barcelona. I turn ideas into production-ready systems across cloud data platforms, computer vision, and generative AI.",
+    "description": "AI & ML Engineer and hands-on team lead at Deloitte, Barcelona. I build production AI, from real-time computer vision and digital twins to generative AI and cloud/edge deployment.",
     "greeting": "Hi, I'm",
     "secondary": "View my work",
     "tagline_1": "I build AI & data systems",

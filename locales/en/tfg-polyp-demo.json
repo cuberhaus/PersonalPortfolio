@@ -1,5 +1,5 @@
 {
-  "pipelineTitle": "End-to-End Pipeline",
+  "pipelineTitle": "Thesis experiments",
   "thesis": "Bachelor's Thesis · FIB-UPC",
   "pipelineSteps": [
     {
@@ -9,18 +9,18 @@
     },
     {
       "icon": "🎭",
-      "title": "CycleGAN / SPADE",
-      "desc": "Mask → synthetic polyp images"
+      "title": "CycleGAN",
+      "desc": "Mask-to-frame synthesis was unsuccessful"
     },
     {
       "icon": "📊",
-      "title": "Augmented dataset",
-      "desc": "Real + generated training data"
+      "title": "Detection data",
+      "desc": "Real frames and annotations"
     },
     {
       "icon": "🧠",
       "title": "Faster R-CNN",
-      "desc": "Object detection training"
+      "desc": "Trained on colonoscopy frames"
     },
     {
       "icon": "🔍",
@@ -59,18 +59,18 @@
   "forwardPass": "Faster R-CNN forward pass…",
   "nms": "NMS & post-processing…",
   "complete": "Detection complete (browser mock)",
-  "cgTrans": "CycleGAN translation",
+  "cgTrans": "CycleGAN experiment",
   "unpaired": "Unpaired image-to-image",
-  "cgDesc1": "CycleGAN learns unpaired ",
+  "cgDesc1": "The thesis tested CycleGAN for unpaired ",
   "cgDesc2": "mask ↔\ufe0e polyp",
-  "cgDesc3": " translation. SPADE uses spatially-adaptive normalization for mask → polyp synthesis.",
+  "cgDesc3": " translation. The mask-to-frame experiment failed; SPADE was left for future work.",
   "m2p": "Mask → Polyp",
   "p2m": "Polyp → Mask",
   "binMask": "Binary mask",
   "colFrame": "Colonoscopy frame",
-  "genPolyp": "Generated polyp",
-  "predMask": "Predicted mask",
-  "cgNote": "Illustrations are schematic. Real CycleGAN outputs are photorealistic colonoscopy images.",
+  "genPolyp": "Schematic output",
+  "predMask": "Schematic mask",
+  "cgNote": "Illustrations are schematic, not model output. A later Stable Diffusion + LoRA follow-up has not yet been tested for improving detector accuracy.",
   "detArch": "Detection architectures",
   "thModel": "Model",
   "thBackbone": "Backbone",
@@ -79,23 +79,23 @@
     {
       "name": "Faster R-CNN",
       "backbone": "ResNet-50 FPN",
-      "note": "Primary detector, best results"
+      "note": "Trained and evaluated in the thesis"
     },
     {
       "name": "RetinaNet",
       "backbone": "ResNet-50 FPN v2",
-      "note": "Single-stage anchor-based"
+      "note": "Implemented; not trained or evaluated in the thesis"
     },
     {
       "name": "SSD Lite",
       "backbone": "MobileNet V3",
-      "note": "Lightweight / mobile"
+      "note": "Implemented; not trained or evaluated in the thesis"
     }
   ],
   "links": "Local Dashboard",
   "dashboard1": "The project includes a comprehensive ",
   "dashboard2": "React & FastAPI dashboard",
-  "dashboard3": " for interactive model exploration, HPO, and generative augmentation. Clone the repo and run ",
+  "dashboard3": " for interactive model exploration, HPO, and generative experiments. Clone the repo and run ",
   "dashboard4": " in the root directory.",
   "author": "Author",
   "runLocal": "▸ Run the project locally",
