@@ -1,11 +1,11 @@
 {
   "0": {
     "title": "Treball de Fi de Grau — Detecció de Pòlips",
-    "description": "Treball de Fi de Grau sobre detecció de pòlips en imatges de colonoscòpia amb aprenentatge profund, utilitzant CycleGAN i SPADE per generar dades d'entrenament sintètiques quan les etiquetes reals escassejaven.",
-    "lead": "Entrena detectors <strong>Faster R-CNN</strong>, <strong>RetinaNet</strong> i <strong>SSD</strong> en dades de colonoscòpia, augmentades amb imatges sintètiques de models generatius <strong>CycleGAN</strong> i <strong>SPADE</strong>. Cerca d'hiperparàmetres via <strong>Optuna</strong> i <strong>Ray Tune</strong>.",
+    "description": "Treball de Fi de Grau sobre detecció de pòlips en imatges de colonoscòpia: un detector Faster R-CNN i un experiment de generació de dades amb CycleGAN que no va donar el resultat esperat.",
+    "lead": "Explora la detecció amb <strong>Faster R-CNN</strong> en imatges de colonoscòpia i l'experiment amb <strong>CycleGAN</strong>, que no va produir imatges útils per a l'entrenament. Encara no s'ha avaluat si un treball posterior amb <strong>Stable Diffusion + LoRA</strong> millora la precisió del detector.",
     "badge": "Deep Learning · Treball de Fi de Grau · FIB-UPC",
     "metaTitle": "Treball de Fi de Grau — Detecció de Pòlips",
-    "metaDescription": "Treball de Fi de Grau sobre detecció de pòlips en colonoscòpia amb deep learning, usant CycleGAN i SPADE per a dades sintètiques. Demo interactiva amb PyTorch + Optuna."
+    "metaDescription": "Treball de Fi de Grau sobre detecció de pòlips amb Faster R-CNN i un experiment fallit amb CycleGAN. Demo interactiva amb PyTorch + Optuna."
   },
   "1": {
     "description": "Aplicació de seguiment de salut amb xatbot d'IA i assistència per visió per computador, desenvolupada amb Flutter i Django com a finalista de BitsXLaMarató 2023.",

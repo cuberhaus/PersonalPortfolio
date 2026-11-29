@@ -1,11 +1,11 @@
 {
   "0": {
     "title": "Trabajo de Fin de Grado — Detección de Pólipos",
-    "description": "Trabajo de Fin de Grado sobre detección de pólipos en imágenes de colonoscopia con aprendizaje profundo, usando CycleGAN y SPADE para generar datos de entrenamiento sintéticos cuando las etiquetas reales escaseaban.",
-    "lead": "Entrena detectores <strong>Faster R-CNN</strong>, <strong>RetinaNet</strong> y <strong>SSD</strong> en datos de colonoscopia, aumentados con imágenes sintéticas de modelos generativos <strong>CycleGAN</strong> y <strong>SPADE</strong>. Búsqueda de hiperparámetros vía <strong>Optuna</strong> y <strong>Ray Tune</strong>.",
+    "description": "Trabajo de Fin de Grado sobre detección de pólipos en imágenes de colonoscopia: un detector Faster R-CNN y un experimento de generación de datos con CycleGAN que no dio el resultado esperado.",
+    "lead": "Explora la detección con <strong>Faster R-CNN</strong> en imágenes de colonoscopia y el experimento con <strong>CycleGAN</strong>, que no produjo imágenes útiles para el entrenamiento. Aún no se ha evaluado si un trabajo posterior con <strong>Stable Diffusion + LoRA</strong> mejora la precisión del detector.",
     "badge": "Deep Learning · Trabajo de Fin de Grado · FIB-UPC",
     "metaTitle": "Trabajo de Fin de Grado — Detección de Pólipos",
-    "metaDescription": "Trabajo de Fin de Grado sobre detección de pólipos en colonoscopia con deep learning, usando CycleGAN y SPADE para datos sintéticos. Demo interactiva con PyTorch + Optuna."
+    "metaDescription": "Trabajo de Fin de Grado sobre detección de pólipos con Faster R-CNN y un experimento fallido con CycleGAN. Demo interactiva con PyTorch + Optuna."
   },
   "1": {
     "description": "Aplicación de seguimiento de salud con chatbot de IA y asistencia por visión por computadora, desarrollada con Flutter y Django como finalista de BitsXLaMarató 2023.",

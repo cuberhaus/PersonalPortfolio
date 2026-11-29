@@ -1,5 +1,5 @@
 {
-  "pipelineTitle": "Pipeline de Principi a Fi",
+  "pipelineTitle": "Experiments del TFG",
   "thesis": "Treball de Fi de Grau · FIB-UPC",
   "pipelineSteps": [
     {
@@ -9,18 +9,18 @@
     },
     {
       "icon": "🎭",
-      "title": "CycleGAN / SPADE",
-      "desc": "Màscara → imatges de pòlips sintètiques"
+      "title": "CycleGAN",
+      "desc": "La generació d'imatges a partir de màscares no va tenir èxit"
     },
     {
       "icon": "📊",
-      "title": "Dataset augmentat",
-      "desc": "Dades d'entrenament reals + generades"
+      "title": "Dades de detecció",
+      "desc": "Imatges reals i anotacions"
     },
     {
       "icon": "🧠",
       "title": "Faster R-CNN",
-      "desc": "Entrenament de detecció d'objectes"
+      "desc": "Entrenat amb imatges de colonoscòpia"
     },
     {
       "icon": "🔍",
@@ -59,18 +59,18 @@
   "forwardPass": "Pas cap endavant de Faster R-CNN…",
   "nms": "NMS i post-processament…",
   "complete": "Detecció completa (mock del navegador)",
-  "cgTrans": "Traducció CycleGAN",
+  "cgTrans": "Experiment amb CycleGAN",
   "unpaired": "Imatge a imatge no emparellada",
-  "cgDesc1": "CycleGAN aprèn una traducció no emparellada ",
+  "cgDesc1": "El TFG va provar CycleGAN per a la traducció no emparellada ",
   "cgDesc2": "màscara ↔\ufe0e pòlip",
-  "cgDesc3": ". SPADE utilitza normalització espacial adaptativa per síntesi màscara → pòlip.",
+  "cgDesc3": ". L'experiment de màscara a imatge va fallar; SPADE va quedar com a treball futur.",
   "m2p": "Màscara → Pòlip",
   "p2m": "Pòlip → Màscara",
   "binMask": "Màscara binària",
   "colFrame": "Frame de colonoscòpia",
-  "genPolyp": "Pòlip generat",
-  "predMask": "Màscara predita",
-  "cgNote": "Les il·lustracions són esquemàtiques. Les sortides reals de CycleGAN són imatges fotorrealistes.",
+  "genPolyp": "Resultat esquemàtic",
+  "predMask": "Màscara esquemàtica",
+  "cgNote": "Les il·lustracions són esquemàtiques, no sortides del model. Encara no s'ha avaluat si un treball posterior amb Stable Diffusion + LoRA millora la precisió del detector.",
   "detArch": "Arquitectures de detecció",
   "thModel": "Model",
   "thBackbone": "Backbone",
@@ -79,23 +79,23 @@
     {
       "name": "Faster R-CNN",
       "backbone": "ResNet-50 FPN",
-      "note": "Detector principal, millors resultats"
+      "note": "Entrenat i avaluat al TFG"
     },
     {
       "name": "RetinaNet",
       "backbone": "ResNet-50 FPN v2",
-      "note": "Basat en ancoratges d'una etapa"
+      "note": "Implementat; no es va entrenar ni avaluar al TFG"
     },
     {
       "name": "SSD Lite",
       "backbone": "MobileNet V3",
-      "note": "Lleuger / mòbil"
+      "note": "Implementat; no es va entrenar ni avaluar al TFG"
     }
   ],
   "links": "Tauler local",
   "dashboard1": "El projecte inclou un complet ",
   "dashboard2": "dashboard de React i FastAPI",
-  "dashboard3": " per exploració de models, HPO i augment de dades generatiu. Clona el repo i executa ",
+  "dashboard3": " per exploració de models, HPO i experiments generatius. Clona el repo i executa ",
   "dashboard4": " en el directori arrel.",
   "author": "Autor",
   "runLocal": "▸ Executar el projecte localment",

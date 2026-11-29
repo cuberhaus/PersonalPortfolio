@@ -121,7 +121,7 @@ test.describe('Shared demo workbench design', () => {
   });
 
   test('carries Swiss surfaces and actions into the interactive island', async ({ page }) => {
-    const pipeline = page.getByText('End-to-End Pipeline', { exact: true }).locator('../..');
+    const pipeline = page.getByText('Thesis experiments', { exact: true }).locator('../..');
     await expect(pipeline).toBeVisible();
     await expect(pipeline).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(pipeline).toHaveCSS('border-radius', '0px');
@@ -134,7 +134,7 @@ test.describe('Shared demo workbench design', () => {
 
 // ─── TFG pipeline label (#250) ──────────────────────────────────
 //
-// "End-to-End Pipeline" is a label, not an action. It must read as a restrained,
+// "Thesis experiments" is a label, not an action. It must read as a restrained,
 // legible surface that follows the active theme x design, rather than filling
 // with the accent gradient and competing with the step cards below it.
 
@@ -239,9 +239,9 @@ test.describe('Shared demo workbench design: pipeline label', () => {
       await expect(page.locator('html')).toHaveAttribute('data-design', design);
 
       // The title and its semantic region (same accessible name) are still rendered.
-      const label = page.getByText('End-to-End Pipeline', { exact: true });
+      const label = page.getByText('Thesis experiments', { exact: true });
       await expect(label).toBeVisible();
-      await expect(page.getByRole('region', { name: 'End-to-End Pipeline' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Thesis experiments' })).toBeVisible();
 
       const { backgroundImage, surfaceVsPanel, textVsSurface } =
         await label.evaluate(measurePipelineLabel);
@@ -523,6 +523,19 @@ test.describe('TFG Polyp demo', () => {
     // Table should still be visible with bars
     const bars = page.locator('div[style*="background"]');
     expect(await bars.count()).toBeGreaterThan(0);
+  });
+
+  test('labels CycleGAN illustrations as schematic in both directions', async ({ page }) => {
+    const reverse = page.getByRole('button', { name: 'Polyp → Mask' });
+    await reverse.scrollIntoViewIfNeeded();
+    await expect(page.locator('astro-island[component-url*="TfgPolypDemo"]')).not.toHaveAttribute(
+      'ssr',
+      ''
+    );
+    await expect(page.getByText('Schematic output', { exact: true })).toBeVisible();
+    await reverse.click();
+    await expect(page.getByText('Schematic mask', { exact: true })).toBeVisible();
+    await expect(page.getByText('Illustrations are schematic, not model output.')).toBeVisible();
   });
 
   test('run demo inference cycles through states', async ({ page }) => {

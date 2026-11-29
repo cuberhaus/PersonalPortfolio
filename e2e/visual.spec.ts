@@ -110,6 +110,14 @@ test.describe('Homepage visual', () => {
   test('/ matches baseline', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await settle(page);
+    const portrait = page.getByRole('img', { name: 'Pol Casacuberta' });
+    if (await portrait.count()) {
+      await portrait.evaluate((image) => {
+        if (!(image instanceof HTMLImageElement)) throw new Error('Portrait is not an image');
+        image.loading = 'eager';
+        return image.decode();
+      });
+    }
     await expect(page).toHaveScreenshot('home.png', {
       // Mask volatile widgets that would otherwise diff every run.
       mask: [page.locator('canvas'), page.locator('iframe')],

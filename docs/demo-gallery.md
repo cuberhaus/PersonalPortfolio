@@ -26,7 +26,7 @@ Health-tracking app with an AI chatbot and computer vision assistance, built in 
 
 [![Screenshot of the Bachelor's Thesis — Polyp Detection demo](assets/demo-gallery/tfg-polyps.jpg)](https://polcasacubertagil.com/demos/tfg-polyps/)
 
-Bachelor's thesis on detecting polyps in colonoscopy images with deep learning, using CycleGAN and SPADE to generate synthetic training data when real labels were scarce.
+Bachelor's thesis on polyp detection in colonoscopy images: a Faster R-CNN detector and an unsuccessful CycleGAN data-generation experiment.
 
 <!-- demo:bitsx-marato -->
 
