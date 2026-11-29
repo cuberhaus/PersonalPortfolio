@@ -718,7 +718,7 @@ function CycleGanVisualizer({ t }: { t: typeof TRANSLATIONS.en }) {
 /* ════════════════════════════════════════════════════════════════════════ */
 function DetectorTable({ t }: { t: typeof TRANSLATIONS.en }) {
   return (
-    <div style={{ overflowX: 'auto' }}>
+    <div role="region" aria-label={t.detArch} tabIndex={0} style={{ overflowX: 'auto' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
         <thead>
           <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
