@@ -323,7 +323,7 @@ services:
 
 ### Per-stack snippets
 
-#### FastAPI / uvicorn (`tfg-polyps`, `bitsx-marato`, `phase-transitions`, `caim`, `sbc-ia`, `desastres-ia`, `planner-api`)
+#### FastAPI / uvicorn (`tfg-polyps`, `bitsx-marato`, `phase-transitions`, `caim`, `sbc-ia`, `desastres-ia`)
 
 The recommended path is to copy the canonical helper into your backend
 directory rather than inlining the SDK setup. The helper handles Sentry

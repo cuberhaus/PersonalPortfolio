@@ -228,47 +228,6 @@ which can land bad commits on `main`.
 
 ---
 
-## planner-api / Java
-
-### `make test-full`: planner-api fails with "command not found: java"
-
-**Cause:** [planner-api/](../planner-api/) wraps ENHSP, a JVM-based PDDL
-planner. Java 17+ must be on `PATH`.
-
-**Fix:** install OpenJDK 17 or newer.
-
-```bash
-# Ubuntu
-sudo apt-get install openjdk-17-jre-headless
-# macOS
-brew install openjdk@17
-# Windows (Chocolatey)
-choco install openjdk17
-```
-
-See [planner-api/README.md](../planner-api/README.md) for the full setup.
-
----
-
-### `/demos/planificacion` "Run planner" returns 500
-
-**Diagnose:** check that the planner-api container is up:
-
-```bash
-curl http://localhost:8765/health
-```
-
-If the response is non-200, look at planner-api logs:
-
-```bash
-docker logs <planner-api-container> --tail=100
-```
-
-Most often: a malformed PDDL file, or ENHSP refusing a domain feature it doesn't
-support (no `:fluents` — that's why we're not on Fast Downward).
-
----
-
 ## Sentry / observability
 
 ### Self-hosted Sentry: web UI loads but events don't appear

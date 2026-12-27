@@ -47,7 +47,6 @@ run_pytest "$PARENT/CAIM/web"                  backend/test_app.py || FAIL=1
 run_pytest "$PARENT/bitsXlaMarato/web/backend" test_app.py         || FAIL=1
 run_pytest "$PARENT/SBC_IA/web"                backend/test_app.py || FAIL=1
 run_pytest "$PARENT/TFG/backend"               test_main.py        || FAIL=1
-run_pytest "planner-api"                       tests/              || FAIL=1
 
 echo ""
 echo "=== Django (Draculin) ==="

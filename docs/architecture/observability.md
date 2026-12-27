@@ -87,7 +87,7 @@ After `make obs-up` succeeds and <http://localhost:9000> loads:
 
 The `dev-all-demos.sh` orchestrator detects that the DSN host is
 `localhost` and rewrites it to `host.docker.internal:9000` for Dockerized
-backends (`SENTRY_DSN_DOCKER`). Host-only processes (PROP, planner-api)
+backends (`SENTRY_DSN_DOCKER`). Host-only processes (PROP)
 keep the original DSN.
 
 ### Verifying tag-based filtering
@@ -500,17 +500,16 @@ endpoint, **reuse an existing axis** rather than coining a synonym. New
 axes are fine if the concept is genuinely new; just add them to the table
 in the same PR so the convention stays a single source of truth.
 
-| Backend                     | `service` value     | Tag axes (in addition to the globals)                                            |
-| --------------------------- | ------------------- | -------------------------------------------------------------------------------- |
-| TFG (FastAPI)               | `tfg-polyps`        | `model`, `dataset`, `experiment`                                                 |
-| MPIDS (Flask)               | `mpids`             | `algorithm`, `n`, `p`, `iterations`, `temperature`                               |
-| Phase Transitions (Flask)   | `phase-transitions` | `model`, `n`, `param`, `trials`, `percolation_type`, `q`                         |
-| CAIM (Flask)                | `caim`              | `dataset`, `top_n`, `damping`, `init_strategy`, `max_iterations`                 |
-| SBC_IA (Litestar)           | `sbc-ia`            | `trip_type`, `priority`, `budget`, `n_cities`, `transport_pref`                  |
-| DesastresIA (Flask)         | `desastres-ia`      | `algorithm`, `n_grupos`, `n_centros`, `successor_fn`, `heuristic_fn`, `sa_steps` |
-| bitsXlaMarato (FastAPI)     | `bitsx-marato`      | `job_id`, `model`, `confidence`, `roi_size`                                      |
-| Draculin (Django)           | `draculin`          | `has_bard`, `image_size_kb`                                                      |
-| planner-api (FastAPI, host) | `planner-api`       | `domain_size_kb`, `problem_size_kb`, `outcome`                                   |
+| Backend                   | `service` value     | Tag axes (in addition to the globals)                                            |
+| ------------------------- | ------------------- | -------------------------------------------------------------------------------- |
+| TFG (FastAPI)             | `tfg-polyps`        | `model`, `dataset`, `experiment`                                                 |
+| MPIDS (Flask)             | `mpids`             | `algorithm`, `n`, `p`, `iterations`, `temperature`                               |
+| Phase Transitions (Flask) | `phase-transitions` | `model`, `n`, `param`, `trials`, `percolation_type`, `q`                         |
+| CAIM (Flask)              | `caim`              | `dataset`, `top_n`, `damping`, `init_strategy`, `max_iterations`                 |
+| SBC_IA (Litestar)         | `sbc-ia`            | `trip_type`, `priority`, `budget`, `n_cities`, `transport_pref`                  |
+| DesastresIA (Flask)       | `desastres-ia`      | `algorithm`, `n_grupos`, `n_centros`, `successor_fn`, `heuristic_fn`, `sa_steps` |
+| bitsXlaMarato (FastAPI)   | `bitsx-marato`      | `job_id`, `model`, `confidence`, `roi_size`                                      |
+| Draculin (Django)         | `draculin`          | `has_bard`, `image_size_kb`                                                      |
 
 ### Conventions worth following
 
@@ -525,7 +524,7 @@ in the same PR so the convention stays a single source of truth.
   better passed as **span data** via `span("op", description, k=v)`,
   which shows up in the trace waterfall but doesn't index in search.
 - **Span ops** follow `<domain>.<verb>` (e.g. `solver.search`,
-  `enhsp.subprocess`, `cv.frames`, `ml.infer`). Sentry groups by `op` in
+  `cv.frames`, `ml.infer`). Sentry groups by `op` in
   the Performance tab, so reusing names across backends gives free
   cross-service comparison ("how slow is `ml.infer` vs `solver.search`?").
 
@@ -545,7 +544,6 @@ distinguish one request from another inside the same `service`.
 | DesastresIA   | [`desastresIA/web/backend/app.py`](../../../desastresIA/web/backend/app.py)     |
 | bitsXlaMarato | [`bitsXlaMarato/web/backend/app.py`](../../../bitsXlaMarato/web/backend/app.py) |
 | Draculin      | [`Draculin-Backend/dracu/views.py`](../../../Draculin-Backend/dracu/views.py)   |
-| planner-api   | [`planner-api/app/main.py`](../../planner-api/app/main.py)                      |
 
 Non-Python backends currently emit only the global tags (`service`,
 `environment`, `release`) — they don't have rich per-handler content tags
@@ -559,16 +557,16 @@ The `service` tag and SDK init for each backend live in the file below.
 Source of truth for which backends have a hook is the `needsSentry` field
 in [`src/data/demo-services.json`](../../src/data/demo-services.json).
 
-| Backend                                                          | Stack                               | Init hook                                                                                                                                                                             |
-| ---------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TFG, MPIDS, Phase, CAIM, SBC_IA, DesastresIA, BitsX, planner-api | Python (FastAPI / Flask / Litestar) | [`scripts/sentry-snippets/_sentry_obs.py`](../../scripts/sentry-snippets/_sentry_obs.py) — canonical, copied verbatim into each backend repo                                          |
-| Draculin                                                         | Django                              | [`Draculin-Backend/Draculin/settings.py`](../../../Draculin-Backend/Draculin/settings.py) — calls `init_observability(service="draculin")` from the same canonical helper             |
-| PROP                                                             | Spring Boot                         | [`subgrup-prop7.1/web/src/main/resources/application.properties`](../../../subgrup-prop7.1/web/src/main/resources/application.properties) — `sentry.dsn` + `sentry.tags.service=prop` |
-| Tenda                                                            | PHP                                 | [`tenda_online/includes/observability.php`](../../../tenda_online/includes/observability.php) — `\Sentry\init(['dsn' => $dsn])` only                                                  |
-| joc-eda                                                          | Go                                  | [`joc_eda/web/backend-go/observability.go`](../../../joc_eda/web/backend-go/observability.go) — `initSentry`, `withSentryHTTP`                                                        |
-| pro2                                                             | Rust (axum)                         | [`pracpro2/web/backend/src/main.rs`](../../../pracpro2/web/backend/src/main.rs) — `_init_sentry()`                                                                                    |
-| planificacion                                                    | SvelteKit                           | [`Practica_de_Planificacion/web/src/hooks.server.ts`](../../../Practica_de_Planificacion/web/src/hooks.server.ts) — `@sentry/sveltekit` + `sentryHandle()`                            |
-| PAR / FIB / Grafics / ROB                                        | static frontend                     | n/a — `needsSentry: false`. Browser errors caught by the parent page's Sentry SDK via the iframe forwarder                                                                            |
+| Backend                                             | Stack                               | Init hook                                                                                                                                                                             |
+| --------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TFG, MPIDS, Phase, CAIM, SBC_IA, DesastresIA, BitsX | Python (FastAPI / Flask / Litestar) | [`scripts/sentry-snippets/_sentry_obs.py`](../../scripts/sentry-snippets/_sentry_obs.py) — canonical, copied verbatim into each backend repo                                          |
+| Draculin                                            | Django                              | [`Draculin-Backend/Draculin/settings.py`](../../../Draculin-Backend/Draculin/settings.py) — calls `init_observability(service="draculin")` from the same canonical helper             |
+| PROP                                                | Spring Boot                         | [`subgrup-prop7.1/web/src/main/resources/application.properties`](../../../subgrup-prop7.1/web/src/main/resources/application.properties) — `sentry.dsn` + `sentry.tags.service=prop` |
+| Tenda                                               | PHP                                 | [`tenda_online/includes/observability.php`](../../../tenda_online/includes/observability.php) — `\Sentry\init(['dsn' => $dsn])` only                                                  |
+| joc-eda                                             | Go                                  | [`joc_eda/web/backend-go/observability.go`](../../../joc_eda/web/backend-go/observability.go) — `initSentry`, `withSentryHTTP`                                                        |
+| pro2                                                | Rust (axum)                         | [`pracpro2/web/backend/src/main.rs`](../../../pracpro2/web/backend/src/main.rs) — `_init_sentry()`                                                                                    |
+| planificacion                                       | SvelteKit                           | [`Practica_de_Planificacion/web/src/hooks.server.ts`](../../../Practica_de_Planificacion/web/src/hooks.server.ts) — `@sentry/sveltekit` + `sentryHandle()`                            |
+| PAR / FIB / Grafics / ROB                           | static frontend                     | n/a — `needsSentry: false`. Browser errors caught by the parent page's Sentry SDK via the iframe forwarder                                                                            |
 
 ---
 
