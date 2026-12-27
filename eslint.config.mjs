@@ -11,7 +11,6 @@ export default [
       'dist/**',
       '.astro/**',
       'node_modules/**',
-      'planner-api/**',
       'playwright-report/**',
       'test-results/**',
       'blob-report/**',

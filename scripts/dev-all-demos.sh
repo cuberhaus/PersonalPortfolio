@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
-# Start (or stop) demo backends (Docker + planner-api) then Astro.
+# Start (or stop) demo backends (Docker + host processes) then Astro.
 # From PersonalPortfolio: npm run dev:all   /   bash scripts/dev-all-demos.sh --stop
 #
 # Options:
 #   --stop          Stop all services and exit
 #   --skip-docker   Do not start Tenda / Draculin (docker compose)
-#   --skip-planner  Do not start planner-api (PDDL / ENHSP)
 #   --help
 set -euo pipefail
 
 SKIP_DOCKER=0
-SKIP_PLANNER=0
 SKIP_LOG_RELAY=0
 STOP_MODE=0
 LIST_MODE=0
@@ -21,10 +19,9 @@ for arg in "${@:-}"; do
     --list) LIST_MODE=1 ;;
     --health) HEALTH_MODE=1 ;;
     --skip-docker) SKIP_DOCKER=1 ;;
-    --skip-planner) SKIP_PLANNER=1 ;;
     --skip-log-relay) SKIP_LOG_RELAY=1 ;;
     --help|-h)
-      echo "Usage: $0 [--stop] [--list] [--health] [--skip-docker] [--skip-planner] [--skip-log-relay]"
+      echo "Usage: $0 [--stop] [--list] [--health] [--skip-docker] [--skip-log-relay]"
       exit 0
       ;;
   esac
@@ -76,7 +73,7 @@ export PUBLIC_SENTRY_RELEASE="$SENTRY_RELEASE"
 # containers can reach a host-bound collector (e.g. self-hosted Sentry or
 # GlitchTip on localhost).
 # Each backend's docker-compose.yml reads `SENTRY_DSN_DOCKER` first, then
-# falls back to `SENTRY_DSN`. Host-only processes (PROP, planner-api)
+# falls back to `SENTRY_DSN`. Host-only processes (PROP)
 # keep the original `SENTRY_DSN` so they still resolve `localhost` fine.
 SENTRY_DSN_DOCKER="$SENTRY_DSN"
 case "$SENTRY_DSN" in
@@ -94,7 +91,7 @@ export SENTRY_DSN_DOCKER
 # keeps working): "displayName|port|type|dir|composeFileOrImage|extra"
 #   - type: compose | run | process
 #   - dir : absolute path resolved from composeFile / makefile (or empty for
-#           process services like PROP / planner-api)
+#           process services like PROP)
 #   - composeFileOrImage: relative compose path for compose; image name for run;
 #                         empty for process
 #   - extra: display annotation (e.g. "(GPU)") for compose / process,
@@ -107,8 +104,6 @@ if [[ ! -f "$REGISTRY_FILE" ]]; then
   echo "ERROR: registry file not found: ${REGISTRY_FILE}" >&2
   exit 1
 fi
-
-PLANNER_DIR="$(cd "$PORTFOLIO/planner-api" 2>/dev/null && pwd)" || PLANNER_DIR=""
 
 # Splits a "../<repo>/<rest>" path into ($repo_abs, $file_relative_to_repo).
 # Echoes "ABSDIR<TAB>FILE" or "<TAB>" when input is empty/null.
@@ -226,7 +221,6 @@ if [[ "$STOP_MODE" == 1 ]]; then
 fi
 
 # ── Runtime state flags (only used by dev / cleanup) ─────────────────────
-PLANNER_PID=""
 PROP_PID=""
 LOG_RELAY_PID=""
 NPM_DEV_PID=""
@@ -260,12 +254,6 @@ cleanup() {
     echo "Stopping log-relay (pid $LOG_RELAY_PID)..."
     kill "$LOG_RELAY_PID" 2>/dev/null || true
     wait "$LOG_RELAY_PID" 2>/dev/null || true
-  fi
-  if [[ -n "${PLANNER_PID}" ]] && kill -0 "$PLANNER_PID" 2>/dev/null; then
-    echo ""
-    echo "Stopping planner-api (pid $PLANNER_PID)..."
-    kill "$PLANNER_PID" 2>/dev/null || true
-    wait "$PLANNER_PID" 2>/dev/null || true
   fi
   if [[ -n "${PROP_PID}" ]] && kill -0 "$PROP_PID" 2>/dev/null; then
     echo ""
@@ -444,38 +432,6 @@ if [[ -f "${PROP_DIR}/Makefile" ]]; then
   echo ""
 else
   echo "==> PROP Web skipped (no ../subgrup-prop7.1/Makefile)"
-  echo ""
-fi
-
-# --- planner-api (ENHSP) ---
-if [[ "$SKIP_PLANNER" == 0 ]]; then
-  if [[ -f "${PLANNER_DIR}/app/main.py" ]]; then
-    echo "==> planner-api      http://127.0.0.1:8765  (Java 17+ for ENHSP)"
-    cd "$PLANNER_DIR"
-    if ! python3 -c "import fastapi, up_enhsp" 2>/dev/null; then
-      echo "    Installing Python deps..." >&2
-      pip install -q -r requirements.txt 2>/dev/null || pip3 install -q -r requirements.txt || true
-    fi
-    python3 -m uvicorn app.main:app --host 127.0.0.1 --port 8765 &
-    PLANNER_PID=$!
-    if command -v curl >/dev/null 2>&1; then
-      for _ in $(seq 1 40); do
-        if curl -sf "http://127.0.0.1:8765/health" >/dev/null 2>&1; then
-          echo "    Planner API ready."
-          break
-        fi
-        sleep 0.15
-      done
-    else
-      sleep 2
-    fi
-    echo ""
-  else
-    echo "==> planner-api skipped (no planner-api/) — planificación tab needs it or PUBLIC_PLANNER_URL"
-    echo ""
-  fi
-else
-  echo "==> planner-api skipped (--skip-planner)"
   echo ""
 fi
 

@@ -50,18 +50,17 @@ If lefthook itself ever misbehaves on Windows (rare, usually a node_modules plat
 
 Run the same checks CI runs, locally:
 
-| Layer                     | Command                                                               | Where it runs in CI          |
-| ------------------------- | --------------------------------------------------------------------- | ---------------------------- |
-| Type-check                | `npm run check`                                                       | `quality` job                |
-| Lint                      | `npm run lint`                                                        | `quality` job                |
-| Format                    | `npm run format:check`                                                | `quality` job                |
-| Audit (prod deps)         | `npm run audit:ci`                                                    | `quality` job                |
-| Unit                      | `npm test`                                                            | `vitest` job                 |
-| Backend (FastAPI planner) | `cd planner-api && pytest`                                            | `planner-api` job            |
-| Browser smoke             | `make test-keyboard`, `npx playwright test --project=portfolio-smoke` | `playwright (matrix)` job    |
-| A11y                      | `make test-a11y`                                                      | `playwright-a11y` (8 shards) |
-| Visual regression         | `make test-visual` (after baselines committed)                        | `playwright-visual`          |
-| Performance               | `npm run lhci`                                                        | `lighthouse` job             |
+| Layer             | Command                                                               | Where it runs in CI          |
+| ----------------- | --------------------------------------------------------------------- | ---------------------------- |
+| Type-check        | `npm run check`                                                       | `quality` job                |
+| Lint              | `npm run lint`                                                        | `quality` job                |
+| Format            | `npm run format:check`                                                | `quality` job                |
+| Audit (prod deps) | `npm run audit:ci`                                                    | `quality` job                |
+| Unit              | `npm test`                                                            | `vitest` job                 |
+| Browser smoke     | `make test-keyboard`, `npx playwright test --project=portfolio-smoke` | `playwright (matrix)` job    |
+| A11y              | `make test-a11y`                                                      | `playwright-a11y` (8 shards) |
+| Visual regression | `make test-visual` (after baselines committed)                        | `playwright-visual`          |
+| Performance       | `npm run lhci`                                                        | `lighthouse` job             |
 
 `make test` is the fast local gate. Run `make test-full` for every Playwright
 project plus the optional Go, Rust, Python, and JavaScript backend tests in
@@ -127,7 +126,7 @@ The end-to-end checklist (where to put files, how to wire i18n, how to register 
 
 ## Stuck on an error?
 
-[docs/troubleshooting.md](docs/troubleshooting.md) is the searchable index of footguns we've hit and the fix for each (Vite cache, visual baselines on the wrong OS, lefthook on Windows, planner-api Java setup).
+[docs/troubleshooting.md](docs/troubleshooting.md) is the searchable index of footguns we've hit and the fix for each (Vite cache, visual baselines on the wrong OS, lefthook on Windows).
 
 ## Reporting issues
 

@@ -77,7 +77,6 @@ PersonalPortfolio/
 │   │   └── site.ts             # Identity (name, URL, socials)
 │   └── styles/               Global CSS + theme token blocks
 ├── e2e/                      Playwright specs (11 test projects)
-├── planner-api/              FastAPI + ENHSP (PDDL planner demo)
 ├── scripts/                  Validated Node projections, orchestration, relay
 ├── public/                   Static assets (images, PDFs, mock data)
 └── docs/

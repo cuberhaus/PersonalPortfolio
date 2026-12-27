@@ -10,7 +10,7 @@ Demo services come in two tiers with different rules. **Local demo services** ar
 
 ### Local-Only Services (default tier)
 
-- The portfolio includes local microservices (FastAPI planner-api on port 8765, various demo backends) intended for local development and demonstration only.
+- The portfolio includes local demo backends intended for local development and demonstration only.
 - These services have **no authentication or authorization**. Do not expose them to the public internet; the only exception is a hosted demo service provisioned under the rules below.
 - Bind all demo services to `127.0.0.1` to prevent accidental external access.
 

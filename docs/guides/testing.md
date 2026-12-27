@@ -289,7 +289,7 @@ the local demo service.
 
 1. **Vitest** — `npm test`
 2. **Playwright** — all 10 projects, dev server auto-started
-3. **pytest** — TFG, MPIDS, Phase, CAIM, SBC_IA, DesastresIA, BitsX, planner-api
+3. **pytest** — TFG, MPIDS, Phase, CAIM, SBC_IA, DesastresIA, BitsX
 4. **Django** — Draculin
 5. **Go** — joc-eda backend (skipped if `go` not installed)
 6. **Rust** — pracpro2 backend (skipped if `cargo` not installed)
@@ -315,7 +315,6 @@ Lighthouse CI via `npm run lhci`. Configured in
 | Type-check + lint + format | `quality`                    |
 | Audit (prod deps)          | `quality`                    |
 | Vitest                     | `vitest`                     |
-| Backend (FastAPI planner)  | `planner-api`                |
 | Browser smoke              | `playwright (matrix)`        |
 | Analytics consent          | `playwright` (keyboard leg)  |
 | A11y                       | `playwright-a11y` (8 shards) |

@@ -131,8 +131,7 @@ export function listAllBackendPorts(): readonly number[] {
 
 /**
  * Slug + port pairs for every service that has both a backend and a portfolio
- * page (i.e. excludes `planner-api`). Used by `e2e/live-demos.spec.ts` to
- * decide which iframes to probe.
+ * page. Used by `e2e/live-demos.spec.ts` to decide which iframes to probe.
  */
 export function listLivePortfolioBackends(): readonly {
   slug: string;

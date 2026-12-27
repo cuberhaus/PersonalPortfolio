@@ -71,31 +71,30 @@ For a fresh-contributor walkthrough — what to run, how the test layers stack, 
 
 One command starts everything the demos can use locally (then **Ctrl+C** tears it all down). Use `make stop` to tear down leftover containers, and `make health` to verify all backends are responding.
 
-| Service           | Port                    | Demo                               | Source                                            |
-| ----------------- | ----------------------- | ---------------------------------- | ------------------------------------------------- |
-| Tenda             | 8888                    | `/demos/tenda`                     | `../tenda_online` — Docker                        |
-| Draculin          | 8889 (API) / 8890 (web) | `/demos/draculin`                  | `../Draculin-Backend` — Docker                    |
-| TFG               | 8082                    | `/demos/tfg-polyps`                | `../TFG` — Docker                                 |
-| BitsXLaMarató     | 8001                    | `/demos/bitsx-marato`              | `../bitsXlaMarato` — Docker (GPU)                 |
-| Pro2              | 8000                    | `/demos/pro2`                      | `../pracpro2` — Docker                            |
-| Planificación     | 3000                    | `/demos/planificacion`             | `../Practica_de_Planificacion` — Docker           |
-| Desastres IA      | 8083                    | `/demos/desastres-ia`              | `../desastresIA` — Docker                         |
-| MPIDS             | 8084                    | `/demos/mpids`                     | `../MD` — Docker                                  |
-| Phase Transitions | 8085                    | `/demos/phase-transitions`         | `../MD2` — Docker                                 |
-| CAIM              | 8086                    | `/demos/caim`                      | `../CAIM` — Docker                                |
-| Joc EDA           | 8087                    | `/demos/joc-eda`                   | `../joc_eda` — Docker                             |
-| SBC IA            | 8088                    | `/demos/sbc-ia`                    | `../SBC_IA` — Docker                              |
-| PAR               | 8089                    | `/demos/par-parallel`              | `../PAR` — Docker                                 |
-| FIB Algorithms    | 8090                    | `/demos/algorithms`                | `../fib` — Docker                                 |
-| ROB Robotics      | 8092                    | `/demos/rob-robotics`              | `../ROB` — Docker                                 |
-| Grafics           | 8093                    | `/demos/grafics`                   | — Docker                                          |
-| PROP              | 8081                    | `/demos/prop`                      | `../subgrup-prop7.1` — Spring Boot                |
-| planner-api       | 8765                    | `/demos/planificacion` Run planner | `planner-api/` (in this repo) — Python + Java 17+ |
-| **Astro**         | 4321                    | Site                               | this repo                                         |
+| Service           | Port                    | Demo                       | Source                                  |
+| ----------------- | ----------------------- | -------------------------- | --------------------------------------- |
+| Tenda             | 8888                    | `/demos/tenda`             | `../tenda_online` — Docker              |
+| Draculin          | 8889 (API) / 8890 (web) | `/demos/draculin`          | `../Draculin-Backend` — Docker          |
+| TFG               | 8082                    | `/demos/tfg-polyps`        | `../TFG` — Docker                       |
+| BitsXLaMarató     | 8001                    | `/demos/bitsx-marato`      | `../bitsXlaMarato` — Docker (GPU)       |
+| Pro2              | 8000                    | `/demos/pro2`              | `../pracpro2` — Docker                  |
+| Planificación     | 3000                    | `/demos/planificacion`     | `../Practica_de_Planificacion` — Docker |
+| Desastres IA      | 8083                    | `/demos/desastres-ia`      | `../desastresIA` — Docker               |
+| MPIDS             | 8084                    | `/demos/mpids`             | `../MD` — Docker                        |
+| Phase Transitions | 8085                    | `/demos/phase-transitions` | `../MD2` — Docker                       |
+| CAIM              | 8086                    | `/demos/caim`              | `../CAIM` — Docker                      |
+| Joc EDA           | 8087                    | `/demos/joc-eda`           | `../joc_eda` — Docker                   |
+| SBC IA            | 8088                    | `/demos/sbc-ia`            | `../SBC_IA` — Docker                    |
+| PAR               | 8089                    | `/demos/par-parallel`      | `../PAR` — Docker                       |
+| FIB Algorithms    | 8090                    | `/demos/algorithms`        | `../fib` — Docker                       |
+| ROB Robotics      | 8092                    | `/demos/rob-robotics`      | `../ROB` — Docker                       |
+| Grafics           | 8093                    | `/demos/grafics`           | — Docker                                |
+| PROP              | 8081                    | `/demos/prop`              | `../subgrup-prop7.1` — Spring Boot      |
+| **Astro**         | 4321                    | Site                       | this repo                               |
 
-Requires **bash**, **Node.js**, and **Docker**. Missing sibling repos are silently skipped. `planner-api/` ships with this project.
+Requires **bash**, **Node.js**, and **Docker**. Missing sibling repos are silently skipped.
 
-Flags: `--skip-docker`, `--skip-planner`.
+Flags: `--skip-docker`.
 
 > **Service registry.** The list above is generated from
 > [`src/data/demo-services.json`](src/data/demo-services.json), which is the single source of
@@ -114,7 +113,6 @@ Optional env (copy from `.env.example`):
 
 | Variable                  | Purpose                                                                                                                                                                                                                                                                                                                            |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PUBLIC_PLANNER_URL`      | Base URL of [planner-api](planner-api/) for `/demos/planificacion` **Run planner** (production builds; dev defaults to `http://127.0.0.1:8765`)                                                                                                                                                                                    |
 | `PUBLIC_GA_ID`            | GA4 measurement ID (`G-…`). Unset means no analytics and no banner; set means a consent banner, and nothing loads from Google until a visitor accepts. See [analytics and privacy](docs/guides/analytics-and-privacy.md)                                                                                                           |
 | `PUBLIC_GOATCOUNTER_CODE` | [GoatCounter](https://www.goatcounter.com) site code. Unset means no visit counter; set means a cookieless counter that counts every visit, whatever the visitor chose about Google Analytics (no cookie, nothing stored in the browser, no third-party script). See [analytics and privacy](docs/guides/analytics-and-privacy.md) |
 
@@ -134,7 +132,7 @@ Routes live under `/demos/<slug>/` (and `/es/demos/<slug>/`, `/ca/demos/<slug>/`
 | `pro2`              | WPGMA Clustering                    |       ✓       | Phylogenetic tree builder (D3)                                         |
 | `mpids`             | MPIDS Solver                        |       ✓       | Graph MDS + greedy / local search (D3)                                 |
 | `phase-transitions` | Graph Phase Transitions             |       ✓       | Percolation / connectivity experiments (Canvas)                        |
-| `planificacion`     | Travel Agency (PDDL)                |   Partially   | Browse PDDL + **Run planner** if API is up                             |
+| `planificacion`     | Travel Agency (PDDL)                |       ✓       | Browse PDDL + mock planner in browser; full SvelteKit app via backend  |
 | `desastres-ia`      | Desastres IA                        |       ✓       | HC + SA on toy instance in browser; full solver via backend            |
 | `apa-practica`      | ML — Hypothyroid (k-NN)             |       ✓       | Interactive k-NN on a 2D data slice (Canvas)                           |
 | `prop`              | Recommendation System               |       ✓       | Mock on Pages; full Spring Boot app via backend                        |
@@ -144,10 +142,6 @@ Routes live under `/demos/<slug>/` (and `/es/demos/<slug>/`, `/ca/demos/<slug>/`
 | `rob-robotics`      | Robotics Dashboard                  |       ✓       | Ember.js + Babylon.js; EKF visualisation                               |
 | `algorithms`        | Algorithm Visualizer                |       ✓       | Qwik + Canvas; sorting & graph algorithms                              |
 | `grafics`           | Computer Graphics Shaders           |       ✓       | WebGL2 / GLSL shader playground                                        |
-
-### Planificación — live planner (ENHSP)
-
-The [planificación demo](src/pages/demos/planificacion.astro) can solve PDDL via **`POST /plan`** on a small FastAPI service (**ENHSP**, not stock Fast Downward — no `:fluents` support there). See [`planner-api/README.md`](planner-api/README.md) for setup, Docker, and production deployment.
 
 ## Testing
 
@@ -163,7 +157,7 @@ GitHub Actions still runs the complete matrix on pull requests.
 
 1. **Vitest** — 58 unit suites, 1,541 tests ([`vitest.config.ts`](vitest.config.ts))
 2. **Playwright** — 11 test projects ([`playwright.config.ts`](playwright.config.ts), auto-starts dev server)
-3. **pytest** — backend tests for TFG, bitsXlaMarato, desastresIA, MPIDS, Phase Transitions, CAIM, SBC_IA, planner-api, Draculin (Django)
+3. **pytest** — backend tests for TFG, bitsXlaMarato, desastresIA, MPIDS, Phase Transitions, CAIM, SBC_IA, Draculin (Django)
 4. **Go** — joc_eda backend
 5. **Rust (cargo test)** — pracpro2 backend
 6. **Vitest (JS)** — Planificación web
@@ -183,7 +177,6 @@ Use `make test-visual` for a local diff run against existing baselines.
 
 ```text
 Makefile              # All workflows: dev, build, test, stop, health, clean
-planner-api/          # FastAPI + ENHSP for planificación demo
 scripts/              # dev-all-demos.sh orchestrator
 e2e/                  # Playwright e2e specs
 src/
@@ -240,8 +233,8 @@ make rebuild   # force rebuild everything (ignore cache)
 
 ## Troubleshooting
 
-See [docs/troubleshooting.md](docs/troubleshooting.md) for the full searchable index — Vite cache footguns, visual baselines on the wrong OS, lefthook on Windows, planner-api Java setup, Sentry DSN gotchas, etc.
+See [docs/troubleshooting.md](docs/troubleshooting.md) for the full searchable index — Vite cache footguns, visual baselines on the wrong OS, lefthook on Windows, Sentry DSN gotchas, etc.
 
 ---
 
-_Most demo backends live in sibling repos and are optional. The PDDL planner lives in **`planner-api/`** inside this project._
+_All demo backends live in sibling repos and are optional._

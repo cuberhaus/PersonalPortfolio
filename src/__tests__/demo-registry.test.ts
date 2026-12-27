@@ -51,7 +51,7 @@ describe('demo-services.json: schema & disk references', () => {
       expect(typeof b.port, `${s.slug}.backend.port type`).toBe('number');
       expect(b.port, `${s.slug}.backend.port range`).toBeGreaterThan(0);
       expect(typeof b.stack, `${s.slug}.backend.stack type`).toBe('string');
-      // container can be null for orchestrator-managed processes (e.g. PROP, planner-api).
+      // container can be null for orchestrator-managed processes (e.g. PROP).
     }
   });
 
@@ -120,7 +120,7 @@ describe('demo-services.json ↔ scripts/dev-all-demos.sh parity', () => {
     expect(script).toContain('demo-registry.mjs');
   });
 
-  it('every backed slug shows up either in `_compose_up`, `_docker_run`, or as planner-api/PROP', () => {
+  it('every backed slug shows up either in `_compose_up`, `_docker_run`, or as PROP', () => {
     const orchestrated = listOrchestratedServices();
     for (const s of orchestrated) {
       if (s.type === 'compose' || s.type === 'run') {

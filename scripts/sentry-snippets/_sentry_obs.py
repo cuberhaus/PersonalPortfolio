@@ -3,7 +3,7 @@ Phase 14 (Option A) — drop-in observability hook for Python backends.
 
 This file is the canonical source. It is COPIED verbatim into each
 demo backend repo (TFG, bitsXlaMarato, projectA, projectA2, CAIM,
-SBC_IA, desastresIA, planner-api, Draculin-Backend) so each docker
+SBC_IA, desastresIA, Draculin-Backend) so each docker
 image is self-contained — there's no shared volume across repos.
 
 Usage at the top of `app.py` / `main.py` / Django `settings.py`:
@@ -29,7 +29,7 @@ when the required env / packages are present):
 
 1. Initialises `sentry_sdk` if `SENTRY_DSN` is set and the package is
    importable. Tags every event with `service: <slug>` so the same
-   shared Sentry project can host all 9 backends.
+   shared Sentry project can host all 8 backends.
 2. Chains a PII scrubber after the service tagger so common sensitive
    keys (`password`, `token`, `cookie`, `authorization`, ...) get
    `[Filtered]` before the envelope leaves the process — defence in
