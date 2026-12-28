@@ -269,6 +269,9 @@ the palette.
 Both persist in `localStorage` and are restored before paint by
 [ThemeInit.astro](../../src/components/ThemeInit.astro) so there's no FOUC. The
 Ctrl+K picker shows the active design's two palettes above the design grid.
+Astro renders the picker labels in the page's language at build time. Both
+layouts request Inter, Inter Tight and JetBrains Mono up front; the active
+design's extra fonts load on restoration or selection.
 
 ## Localized demo dispatch
 
