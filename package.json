@@ -88,8 +88,13 @@
       "smol-toml": "^1.8.0",
       "svgo": {
         ".": "^4.1.0",
-        "css-select": "^7.0.0"
+        "css-select": "^7.0.0",
+        "css-what": "^8.1.0",
+        "domutils": "^4.1.2"
       }
+    },
+    "@sentry/bundler-plugins": {
+      "glob": "^14.0.9"
     }
   }
 }
