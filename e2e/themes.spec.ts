@@ -19,6 +19,34 @@ const openModal = async (page: import('@playwright/test').Page) => {
   await expect(page.locator('#theme-modal.open')).toBeVisible();
 };
 
+test.describe('Prerendered picker', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const [path, title, palette, close] of [
+    ['/es/', 'Personaliza', 'Edición de medianoche', 'Cerrar'],
+    ['/ca/demos/caim/', 'Personalitza', 'Edició de mitjanit', 'Tanca'],
+  ]) {
+    test(`localizes the picker before scripts run on ${path}`, async ({ page }) => {
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('.theme-modal-title')).toHaveText(title);
+      await expect(page.locator('.theme-modal-close')).toHaveAttribute('aria-label', close);
+      await expect(page.locator('[data-theme-id="comic-night"] .theme-modal-name')).toHaveText(
+        palette
+      );
+      await expect(page.locator('.theme-modal-footer kbd')).toHaveText('Esc');
+    });
+  }
+});
+
+test('demo pages defer design fonts until selection', async ({ page }) => {
+  await page.goto('/demos/caim/', { waitUntil: 'domcontentloaded' });
+  const comicFont = page.locator('head link[rel="stylesheet"][href*="family=Bangers"]');
+  await expect(comicFont).toHaveCount(0);
+  await openModal(page);
+  await page.locator('[data-design-id="comic"]').click();
+  await expect(comicFont).toHaveCount(1);
+});
+
 test.describe('Ctrl+K customize modal', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
