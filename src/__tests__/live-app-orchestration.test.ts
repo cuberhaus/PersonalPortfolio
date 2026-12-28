@@ -18,7 +18,7 @@ describe('live-app orchestration', () => {
     expect(resolveLiveApp({ slug: 'tenda' })).toMatchObject({
       slug: 'tenda',
       url: 'http://localhost:8888',
-      dockerCmd: 'cd tenda_online && docker compose up -d && ./start.sh',
+      dockerCmd: 'cd dev/projects/tenda-online && ./start.sh',
     });
   });
 

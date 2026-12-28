@@ -73,7 +73,7 @@ One command starts everything the demos can use locally (then **Ctrl+C** tears i
 
 | Service           | Port                    | Demo                       | Source                                  |
 | ----------------- | ----------------------- | -------------------------- | --------------------------------------- |
-| Tenda             | 8888                    | `/demos/tenda`             | `../tenda_online` — Docker              |
+| Tenda             | 8888                    | `/demos/tenda`             | `../dev/projects/tenda-online` — Docker |
 | Draculin          | 8889 (API) / 8890 (web) | `/demos/draculin`          | `../Draculin-Backend` — Docker          |
 | TFG               | 8082                    | `/demos/tfg-polyps`        | `../TFG` — Docker                       |
 | BitsXLaMarató     | 8001                    | `/demos/bitsx-marato`      | `../bitsXlaMarato` — Docker (GPU)       |

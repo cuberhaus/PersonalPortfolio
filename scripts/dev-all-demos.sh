@@ -149,7 +149,7 @@ done < <(node "$PORTFOLIO/scripts/demo-registry.mjs" --orchestrators | tr '\t' "
 
 # Convenience: per-repo absolute paths used later (referenced by Makefile etc)
 _pp() { local r="$1"; cd "$PORTFOLIO/../$r" 2>/dev/null && pwd || echo ""; }
-TENDA_DIR="$(_pp tenda_online)"
+TENDA_DIR="$(_pp dev/projects/tenda-online)"
 DRAC_DIR="$(_pp Draculin-Backend)"
 PROP_DIR="$(_pp subgrup-prop7.1)"
 TFG_DIR="$(_pp TFG)"
