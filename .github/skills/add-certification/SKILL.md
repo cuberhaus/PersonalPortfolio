@@ -18,7 +18,7 @@ Use this workflow for a new professional certification or a change to an existin
 
 Locale keys are positional array indexes serialized as strings. Keep identical contiguous keys (`0` through `n - 1`) in all three files. Use the Catalan month forms documented in `AGENTS.md`.
 
-The CV is a sibling repository at `../cv`. Its certification sections are an intentional mirror sorted newest-first; it is not another source of truth.
+The CV is a sibling repository at `../personal/cv` (legacy fallback: `../cv`). Its certification sections are an intentional mirror sorted newest-first; it is not another source of truth.
 
 ## Workflow
 
@@ -28,7 +28,7 @@ The CV is a sibling repository at `../cv`. Its certification sections are an int
 4. Add or update the identity object in `src/data/certifications.json`. Use an existing `issuerIcon` slug when possible. New records need a permanent lowercase-kebab `id` and a unique spaced `displayOrder` (for example, `2100`). Add one matching entry keyed by that ID to all three locale files. Reordering changes only `displayOrder`; never renumber locale entries.
 5. If the issuer is new, add its icon to `src/lib/issuer-icons.ts`. Store durable badge/fallback assets under `public/certifications/` when external resources may expire, and reference them with BASE_URL-compatible `/certifications/...` paths.
 6. Add the localized `issued` value at the matching positional key in all three locale files.
-7. Mirror the record in `../cv/cv/certifications.tex`, `../cv/cv/certifications_es.tex`, and `../cv/cv/certifications_ca.tex`, sorted newest-first. Localize only the date unless TeX escaping or a concise line-length variant is required. Keep the issuer and credential identity semantically equivalent to the portfolio.
+7. Mirror the record in `../personal/cv/cv/certifications.tex`, `../personal/cv/cv/certifications_es.tex`, and `../personal/cv/cv/certifications_ca.tex` (or `../cv/cv/...` on a legacy flat layout), sorted newest-first. Localize only the date unless TeX escaping or a concise line-length variant is required. Keep the issuer and credential identity semantically equivalent to the portfolio.
 8. Update tests only when the data contract changes. Do not add inline translations to components.
 
 ## Validation
