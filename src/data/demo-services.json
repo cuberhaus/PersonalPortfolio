@@ -11,8 +11,8 @@
         "container": "tenda_online-web-1",
         "port": 8888,
         "iframeUrl": "http://localhost:8888",
-        "composeFile": "../tenda_online/docker/docker-compose.yml",
-        "makefile": "../tenda_online/Makefile",
+        "composeFile": "../dev/projects/tenda-online/docker/docker-compose.yml",
+        "makefile": "../dev/projects/tenda-online/Makefile",
         "stack": "php",
         "needsSentry": true,
         "orchestrator": {
@@ -20,7 +20,7 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd tenda_online && docker compose up -d && ./start.sh"
+        "dockerCmd": "cd dev/projects/tenda-online && ./start.sh"
       }
     },
     {

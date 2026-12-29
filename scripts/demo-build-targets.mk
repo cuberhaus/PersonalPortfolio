@@ -50,8 +50,8 @@ _db-bitsx:
 	$(call build_if_changed,bitsx,$(PARENT)/bitsXlaMarato,bitsXlaMarato    :8001,\
 		docker compose -f "$(PARENT)/bitsXlaMarato/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-tenda:
-	$(call build_if_changed,tenda,$(PARENT)/tenda_online,Tenda Online     :8888,\
-		docker compose -f "$(PARENT)/tenda_online/docker/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,tenda,$(PARENT)/dev/projects/tenda-online,Tenda Online     :8888,\
+		docker compose -f "$(PARENT)/dev/projects/tenda-online/docker/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-draculin:
 	$(call build_if_changed,draculin,$(PARENT)/Draculin-Backend,Draculin         :8890,\
 		docker compose -f "$(PARENT)/Draculin-Backend/docker-compose.yml" build $(DOCKER_BUILD_OPTS))

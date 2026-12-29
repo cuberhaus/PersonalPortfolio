@@ -210,7 +210,7 @@ describe('every backend with needsSentry: true references SENTRY_DSN on disk', (
       '../subgrup-prop7.1/web/pom.xml',
       '../subgrup-prop7.1/web/src/main/resources/application.properties',
     ],
-    php: ['../tenda_online/includes/observability.php'],
+    php: ['../dev/projects/tenda-online/includes/observability.php'],
     go: ['../joc_eda/web/backend-go/go.mod', '../joc_eda/web/backend-go/observability.go'],
   };
 
