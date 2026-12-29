@@ -173,7 +173,7 @@ obs-wipe: ## DESTRUCTIVE: stop Sentry and delete ALL data (events, users, projec
 # TFG/observability/.env.mlops.example — by design, since the stack
 # observes a TFG-internal concern (training experiments, prediction-log
 # drift). PersonalPortfolio is the orchestrator, not the owner.
-TFG_DIR_MAKE = $(PARENT)/TFG
+TFG_DIR_MAKE = $(call resolve_sibling,TFG)
 
 ##@ MLOps overlay
 
@@ -205,7 +205,7 @@ mlops-down: ## Stop the TFG MLOps overlay (volumes preserved)
 # `make dev-bare` is the no-observability counterpart — same demos,
 # but without the Sentry / MLOps step. Use that for day-to-day demo
 # work and `make all` when you want the full observability surface.
-TFG_MLOPS_ENV = $(PARENT)/TFG/observability/.env.mlops
+TFG_MLOPS_ENV = $(TFG_DIR_MAKE)/observability/.env.mlops
 
 ##@ Full stack
 
@@ -346,7 +346,7 @@ test-full: test ## Run exhaustive Playwright and sibling-backend suites
 	@if ! command -v go >/dev/null 2>&1; then \
 		echo "SKIP: go not found"; \
 	else \
-		out=$$(cd "$(PARENT)/joc_eda/web/backend-go" && go test -v ./... 2>&1); ec=$$?; \
+		out=$$(cd "$(call resolve_sibling,joc_eda)/web/backend-go" && go test -v ./... 2>&1); ec=$$?; \
 		printf '%s\n' "$$out"; \
 		if [ $$ec -ne 0 ] && printf '%s' "$$out" | grep -qE "not in GOROOT|requires Go [0-9]|build constraints"; then \
 			echo "  SKIP: Go toolchain $$(go version | awk '{print $$3}') is too old for this module"; \
@@ -358,13 +358,13 @@ test-full: test ## Run exhaustive Playwright and sibling-backend suites
 	@echo "=== Rust (pracpro2) ==="
 	@$(CARGO_ENV) \
 	if command -v cargo >/dev/null 2>&1; then \
-		cd "$(PARENT)/pracpro2/web/backend" && cargo test --verbose; \
+		cd "$(call resolve_sibling,pracpro2)/web/backend" && cargo test --verbose; \
 	else \
 		echo "SKIP: cargo not found"; \
 	fi
 	@echo ""
 	@echo "=== JS (Planificacion) ==="
-	cd "$(PARENT)/Practica_de_Planificacion/web" && npx vitest run
+	cd "$(call resolve_sibling,Practica_de_Planificacion)/web" && npx vitest run
 	@echo ""
 	@echo "All test suites passed."
 
@@ -412,6 +412,7 @@ ports: ## List demo backend ports (started by dev-bare / all)
 	fi
 
 PARENT := $(abspath $(dir $(MAKEFILE_LIST))..)
+resolve_sibling = $(firstword $(wildcard $(PARENT)/$(1) $(PARENT)/coursework/$(1) $(PARENT)/hackathons/$(1)) $(PARENT)/$(1))
 
 # Ensure pytest commands use the system Python, not an accidentally activated venv
 unexport VIRTUAL_ENV

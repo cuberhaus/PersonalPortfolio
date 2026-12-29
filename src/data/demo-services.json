@@ -35,7 +35,7 @@
           8889
         ],
         "iframeUrl": "http://localhost:8890",
-        "composeFile": "../Draculin-Backend/docker-compose.yml",
+        "composeFile": "../hackathons/Draculin-Backend/docker-compose.yml",
         "makefile": null,
         "stack": "django",
         "needsSentry": true,
@@ -45,7 +45,7 @@
           "type": "compose",
           "extra": "(Flutter) API :8889"
         },
-        "dockerCmd": "cd Draculin-Backend && docker compose up -d"
+        "dockerCmd": "cd hackathons/Draculin-Backend && docker compose up -d"
       }
     },
     {
@@ -57,8 +57,8 @@
         "container": "tfg-app-1",
         "port": 8082,
         "iframeUrl": "http://localhost:8082",
-        "composeFile": "../TFG/docker-compose.yml",
-        "makefile": "../TFG/Makefile",
+        "composeFile": "../coursework/TFG/docker-compose.yml",
+        "makefile": "../coursework/TFG/Makefile",
         "stack": "fastapi",
         "needsSentry": true,
         "orchestrator": {
@@ -77,8 +77,8 @@
         "container": "bitsxlamarato-app-1",
         "port": 8001,
         "iframeUrl": "http://localhost:8001",
-        "composeFile": "../bitsXlaMarato/docker-compose.yml",
-        "makefile": "../bitsXlaMarato/Makefile",
+        "composeFile": "../hackathons/bitsXlaMarato/docker-compose.yml",
+        "makefile": "../hackathons/bitsXlaMarato/Makefile",
         "stack": "fastapi",
         "needsSentry": true,
         "orchestrator": {
@@ -97,8 +97,8 @@
         "container": "desastresia-web-1",
         "port": 8083,
         "iframeUrl": "http://localhost:8083",
-        "composeFile": "../desastresIA/docker-compose.yml",
-        "makefile": "../desastresIA/Makefile",
+        "composeFile": "../coursework/desastresIA/docker-compose.yml",
+        "makefile": "../coursework/desastresIA/Makefile",
         "stack": "fastapi",
         "needsSentry": true,
         "orchestrator": {
@@ -106,8 +106,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd desastresIA && docker compose up -d",
-        "devCmd": "cd desastresIA && make dev"
+        "dockerCmd": "cd coursework/desastresIA && docker compose up -d",
+        "devCmd": "cd coursework/desastresIA && make dev"
       }
     },
     {
@@ -119,8 +119,8 @@
         "container": "projecta-web-1",
         "port": 8084,
         "iframeUrl": "http://localhost:8084",
-        "composeFile": "../projectA/docker-compose.yml",
-        "makefile": "../projectA/Makefile",
+        "composeFile": "../coursework/projectA/docker-compose.yml",
+        "makefile": "../coursework/projectA/Makefile",
         "stack": "flask",
         "needsSentry": true,
         "orchestrator": {
@@ -128,8 +128,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd projectA && docker compose up -d",
-        "devCmd": "cd projectA && make dev"
+        "dockerCmd": "cd coursework/projectA && docker compose up -d",
+        "devCmd": "cd coursework/projectA && make dev"
       }
     },
     {
@@ -141,8 +141,8 @@
         "container": "projecta2-web-1",
         "port": 8085,
         "iframeUrl": "http://localhost:8085",
-        "composeFile": "../projectA2/docker-compose.yml",
-        "makefile": "../projectA2/Makefile",
+        "composeFile": "../coursework/projectA2/docker-compose.yml",
+        "makefile": "../coursework/projectA2/Makefile",
         "stack": "fastapi",
         "needsSentry": true,
         "orchestrator": {
@@ -150,8 +150,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd projectA2 && docker compose up -d",
-        "devCmd": "cd projectA2 && make dev"
+        "dockerCmd": "cd coursework/projectA2 && docker compose up -d",
+        "devCmd": "cd coursework/projectA2 && make dev"
       }
     },
     {
@@ -163,8 +163,8 @@
         "container": "caim-web-1",
         "port": 8086,
         "iframeUrl": "http://localhost:8086",
-        "composeFile": "../CAIM/docker-compose.yml",
-        "makefile": "../CAIM/Makefile",
+        "composeFile": "../coursework/CAIM/docker-compose.yml",
+        "makefile": "../coursework/CAIM/Makefile",
         "stack": "fastapi",
         "needsSentry": true,
         "orchestrator": {
@@ -172,8 +172,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd CAIM && docker compose up -d",
-        "devCmd": "cd CAIM && make dev"
+        "dockerCmd": "cd coursework/CAIM && docker compose up -d",
+        "devCmd": "cd coursework/CAIM && make dev"
       }
     },
     {
@@ -185,8 +185,8 @@
         "container": "joc_eda-web-1",
         "port": 8087,
         "iframeUrl": "http://localhost:8087",
-        "composeFile": "../joc_eda/docker-compose.yml",
-        "makefile": "../joc_eda/Makefile",
+        "composeFile": "../coursework/joc_eda/docker-compose.yml",
+        "makefile": "../coursework/joc_eda/Makefile",
         "stack": "go",
         "needsSentry": true,
         "orchestrator": {
@@ -194,8 +194,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd joc_eda && docker compose up -d",
-        "devCmd": "cd joc_eda && make web-dev"
+        "dockerCmd": "cd coursework/joc_eda && docker compose up -d",
+        "devCmd": "cd coursework/joc_eda && make web-dev"
       }
     },
     {
@@ -211,8 +211,8 @@
           "url": null,
           "enabled": false
         },
-        "composeFile": "../SBC_IA/docker-compose.yml",
-        "makefile": "../SBC_IA/Makefile",
+        "composeFile": "../coursework/SBC_IA/docker-compose.yml",
+        "makefile": "../coursework/SBC_IA/Makefile",
         "stack": "fastapi",
         "needsSentry": true,
         "orchestrator": {
@@ -220,8 +220,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd SBC_IA && docker compose up -d",
-        "devCmd": "cd SBC_IA && make web-dev"
+        "dockerCmd": "cd coursework/SBC_IA && docker compose up -d",
+        "devCmd": "cd coursework/SBC_IA && make web-dev"
       }
     },
     {
@@ -233,8 +233,8 @@
         "container": "par-par-web-1",
         "port": 8089,
         "iframeUrl": "http://localhost:8089",
-        "composeFile": "../PAR/docker-compose.yml",
-        "makefile": "../PAR/Makefile",
+        "composeFile": "../coursework/PAR/docker-compose.yml",
+        "makefile": "../coursework/PAR/Makefile",
         "stack": "qwik",
         "needsSentry": false,
         "notes": "Static Preact + Vite + WASM — no backend code to instrument",
@@ -243,8 +243,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd PAR && docker compose up -d",
-        "devCmd": "cd PAR && make dev"
+        "dockerCmd": "cd coursework/PAR && docker compose up -d",
+        "devCmd": "cd coursework/PAR && make dev"
       }
     },
     {
@@ -256,8 +256,8 @@
         "container": "rob-rob-dashboard-1",
         "port": 8092,
         "iframeUrl": "http://localhost:8092",
-        "composeFile": "../ROB/docker-compose.yml",
-        "makefile": "../ROB/Makefile",
+        "composeFile": "../coursework/ROB/docker-compose.yml",
+        "makefile": "../coursework/ROB/Makefile",
         "stack": "ember",
         "needsSentry": false,
         "notes": "Ember + Babylon dashboard. Browser code; iframe forwarder captures runtime errors.",
@@ -266,8 +266,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd ROB && docker compose up -d",
-        "devCmd": "cd ROB && make dev"
+        "dockerCmd": "cd coursework/ROB && docker compose up -d",
+        "devCmd": "cd coursework/ROB && make dev"
       }
     },
     {
@@ -279,8 +279,8 @@
         "container": "fib-algo-viz-1",
         "port": 8090,
         "iframeUrl": "http://localhost:8090",
-        "composeFile": "../fib/docker-compose.yml",
-        "makefile": "../fib/Makefile",
+        "composeFile": "../coursework/fib/docker-compose.yml",
+        "makefile": "../coursework/fib/Makefile",
         "stack": "qwik",
         "needsSentry": false,
         "notes": "Static Qwik build served by nginx — no backend code to instrument",
@@ -289,8 +289,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd fib && docker compose up -d",
-        "devCmd": "cd fib/web && npm run dev"
+        "dockerCmd": "cd coursework/fib && docker compose up -d",
+        "devCmd": "cd coursework/fib/web && npm run dev"
       }
     },
     {
@@ -302,8 +302,8 @@
         "container": "grafics-grafics-1",
         "port": 8093,
         "iframeUrl": "http://localhost:8093",
-        "composeFile": "../fib/G/web/docker-compose.yml",
-        "makefile": "../fib/G/web/Makefile",
+        "composeFile": "../coursework/fib/G/web/docker-compose.yml",
+        "makefile": "../coursework/fib/G/web/Makefile",
         "stack": "qwik",
         "needsSentry": false,
         "notes": "Static WebGL/shader app — no backend code to instrument",
@@ -312,8 +312,8 @@
           "type": "compose",
           "extra": ""
         },
-        "dockerCmd": "cd fib/G/web && docker compose up -d",
-        "devCmd": "cd fib/G/web && make dev"
+        "dockerCmd": "cd coursework/fib/G/web && docker compose up -d",
+        "devCmd": "cd coursework/fib/G/web && make dev"
       }
     },
     {
@@ -326,7 +326,7 @@
         "port": 8000,
         "iframeUrl": "http://localhost:8000",
         "composeFile": null,
-        "makefile": "../pracpro2/Makefile",
+        "makefile": "../coursework/pracpro2/Makefile",
         "stack": "rust",
         "needsSentry": true,
         "orchestrator": {
@@ -347,7 +347,7 @@
         "port": 3000,
         "iframeUrl": "http://localhost:3000",
         "composeFile": null,
-        "makefile": "../Practica_de_Planificacion/Makefile",
+        "makefile": "../coursework/Practica_de_Planificacion/Makefile",
         "stack": "sveltekit",
         "needsSentry": true,
         "orchestrator": {
@@ -368,7 +368,7 @@
         "port": 8081,
         "iframeUrl": "http://localhost:8081",
         "composeFile": null,
-        "makefile": "../subgrup-prop7.1/Makefile",
+        "makefile": "../coursework/subgrup-prop7.1/Makefile",
         "stack": "spring",
         "needsSentry": true,
         "notes": "Spring Boot run via mvnw spring-boot:run; not container-based",
@@ -377,7 +377,7 @@
           "type": "process",
           "extra": "Spring Boot"
         },
-        "dockerCmd": "cd subgrup-prop7.1 && make web"
+        "dockerCmd": "cd coursework/subgrup-prop7.1 && make web"
       }
     },
     {

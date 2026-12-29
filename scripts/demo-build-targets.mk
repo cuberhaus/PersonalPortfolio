@@ -44,50 +44,50 @@ DEMO_TARGETS := _db-tfg _db-bitsx _db-tenda _db-draculin _db-pro2 _db-planif \
                 _db-rob _db-par _db-fib _db-grafics
 
 _db-tfg:
-	$(call build_if_changed,tfg,$(PARENT)/TFG,TFG              :8082,\
-		docker compose -f "$(PARENT)/TFG/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,tfg,$(call resolve_sibling,TFG),TFG              :8082,\
+		docker compose -f "$(call resolve_sibling,TFG)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-bitsx:
-	$(call build_if_changed,bitsx,$(PARENT)/bitsXlaMarato,bitsXlaMarato    :8001,\
-		docker compose -f "$(PARENT)/bitsXlaMarato/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,bitsx,$(call resolve_sibling,bitsXlaMarato),bitsXlaMarato    :8001,\
+		docker compose -f "$(call resolve_sibling,bitsXlaMarato)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-tenda:
 	$(call build_if_changed,tenda,$(PARENT)/dev/projects/tenda-online,Tenda Online     :8888,\
 		docker compose -f "$(PARENT)/dev/projects/tenda-online/docker/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-draculin:
-	$(call build_if_changed,draculin,$(PARENT)/Draculin-Backend,Draculin         :8890,\
-		docker compose -f "$(PARENT)/Draculin-Backend/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,draculin,$(call resolve_sibling,Draculin-Backend),Draculin         :8890,\
+		docker compose -f "$(call resolve_sibling,Draculin-Backend)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-pro2:
-	$(call build_if_changed,pro2,$(PARENT)/pracpro2,pracpro2         :8000,\
-		docker build $(DOCKER_BUILD_OPTS) -t pracpro2 "$(PARENT)/pracpro2")
+	$(call build_if_changed,pro2,$(call resolve_sibling,pracpro2),pracpro2         :8000,\
+		docker build $(DOCKER_BUILD_OPTS) -t pracpro2 "$(call resolve_sibling,pracpro2)")
 _db-planif:
-	$(call build_if_changed,planif,$(PARENT)/Practica_de_Planificacion,Planificacion    :3000,\
-		docker build $(DOCKER_BUILD_OPTS) -t practica-planificacion "$(PARENT)/Practica_de_Planificacion")
+	$(call build_if_changed,planif,$(call resolve_sibling,Practica_de_Planificacion),Planificacion    :3000,\
+		docker build $(DOCKER_BUILD_OPTS) -t practica-planificacion "$(call resolve_sibling,Practica_de_Planificacion)")
 _db-desastres:
-	$(call build_if_changed,desastres,$(PARENT)/desastresIA,DesastresIA      :8083,\
-		docker compose -f "$(PARENT)/desastresIA/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,desastres,$(call resolve_sibling,desastresIA),DesastresIA      :8083,\
+		docker compose -f "$(call resolve_sibling,desastresIA)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-mpids:
-	$(call build_if_changed,mpids,$(PARENT)/projectA,MPIDS            :8084,\
-		docker compose -f "$(PARENT)/projectA/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,mpids,$(call resolve_sibling,projectA),MPIDS            :8084,\
+		docker compose -f "$(call resolve_sibling,projectA)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-phase:
-	$(call build_if_changed,phase,$(PARENT)/projectA2,PhaseTransitions :8085,\
-		docker compose -f "$(PARENT)/projectA2/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,phase,$(call resolve_sibling,projectA2),PhaseTransitions :8085,\
+		docker compose -f "$(call resolve_sibling,projectA2)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-caim:
-	$(call build_if_changed,caim,$(PARENT)/CAIM,CAIM             :8086,\
-		docker compose -f "$(PARENT)/CAIM/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,caim,$(call resolve_sibling,CAIM),CAIM             :8086,\
+		docker compose -f "$(call resolve_sibling,CAIM)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-joceda:
-	$(call build_if_changed,joceda,$(PARENT)/joc_eda,JocEDA           :8087,\
-		docker compose -f "$(PARENT)/joc_eda/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,joceda,$(call resolve_sibling,joc_eda),JocEDA           :8087,\
+		docker compose -f "$(call resolve_sibling,joc_eda)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-sbcia:
-	$(call build_if_changed,sbcia,$(PARENT)/SBC_IA,SBC_IA           :8088,\
-		docker compose -f "$(PARENT)/SBC_IA/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,sbcia,$(call resolve_sibling,SBC_IA),SBC_IA           :8088,\
+		docker compose -f "$(call resolve_sibling,SBC_IA)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-rob:
-	$(call build_if_changed,rob,$(PARENT)/ROB,ROB              :8092,\
-		docker compose -f "$(PARENT)/ROB/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,rob,$(call resolve_sibling,ROB),ROB              :8092,\
+		docker compose -f "$(call resolve_sibling,ROB)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-par:
-	$(call build_if_changed,par,$(PARENT)/PAR,PAR              :8089,\
-		docker compose -f "$(PARENT)/PAR/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,par,$(call resolve_sibling,PAR),PAR              :8089,\
+		docker compose -f "$(call resolve_sibling,PAR)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-fib:
-	$(call build_if_changed,fib,$(PARENT)/fib,FIB              :8090,\
-		docker compose -f "$(PARENT)/fib/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,fib,$(call resolve_sibling,fib),FIB              :8090,\
+		docker compose -f "$(call resolve_sibling,fib)/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
 _db-grafics:
-	$(call build_if_changed,grafics,$(PARENT)/fib/G/web,Grafics          :8093,\
-		docker compose -f "$(PARENT)/fib/G/web/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
+	$(call build_if_changed,grafics,$(call resolve_sibling,fib)/G/web,Grafics          :8093,\
+		docker compose -f "$(call resolve_sibling,fib)/G/web/docker-compose.yml" build $(DOCKER_BUILD_OPTS))
