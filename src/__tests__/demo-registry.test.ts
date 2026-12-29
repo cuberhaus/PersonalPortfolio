@@ -24,6 +24,17 @@ const PARENT = resolve(ROOT, '..');
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf-8');
 const exists = (rel: string) => existsSync(join(ROOT, rel));
 
+function resolveSiblingPath(rel: string): string | null {
+  const direct = resolve(ROOT, rel);
+  if (existsSync(direct)) return direct;
+  const stripped = rel.replace(/^\.\.\//, '').replace(/^(coursework|hackathons)\//, '');
+  for (const base of [PARENT, join(PARENT, 'coursework'), join(PARENT, 'hackathons')]) {
+    const candidate = resolve(base, stripped);
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
 const services = listDemoServices();
 const backed = services.filter((s) => s.hasBackend) as ReadonlyArray<
   DemoService & Required<Pick<DemoService, 'slug' | 'hasBackend'>>
@@ -78,14 +89,13 @@ describe('demo-services.json: schema & disk references', () => {
         // in the local monorepo layout. Skip the check when those siblings
         // are absent (e.g. CI which checks out only PersonalPortfolio).
         if (val.startsWith('..')) {
-          const abs = resolve(ROOT, val);
-          const inParent = resolve(PARENT, val.replace(/^\.\.\//, ''));
-          if (!existsSync(abs) && !existsSync(inParent)) continue;
+          if (!resolveSiblingPath(val)) continue;
         }
-        const abs = val.startsWith('..') ? resolve(ROOT, val) : resolve(ROOT, val);
-        const monoExists = existsSync(abs);
-        const inParent = existsSync(resolve(PARENT, val.replace(/^\.\.\//, '')));
-        expect(monoExists || inParent, `${s.slug}.backend.${field} not on disk: ${val}`).toBe(true);
+        const abs = val.startsWith('..') ? resolveSiblingPath(val) : resolve(ROOT, val);
+        expect(
+          Boolean(abs && existsSync(abs)),
+          `${s.slug}.backend.${field} not on disk: ${val}`
+        ).toBe(true);
       }
     }
   });
@@ -201,17 +211,23 @@ describe('every backend with needsSentry: true references SENTRY_DSN on disk', (
   // the registry-declared compose/makefile. The Rust crate, Spring POM,
   // SvelteKit hooks, and PHP includes are all valid integration points.
   const STACK_EXTRA_PATHS: Record<string, string[]> = {
-    rust: ['../pracpro2/web/backend/Cargo.toml', '../pracpro2/web/backend/src/main.rs'],
+    rust: [
+      '../coursework/pracpro2/web/backend/Cargo.toml',
+      '../coursework/pracpro2/web/backend/src/main.rs',
+    ],
     sveltekit: [
-      '../Practica_de_Planificacion/web/package.json',
-      '../Practica_de_Planificacion/web/src/hooks.server.ts',
+      '../coursework/Practica_de_Planificacion/web/package.json',
+      '../coursework/Practica_de_Planificacion/web/src/hooks.server.ts',
     ],
     spring: [
-      '../subgrup-prop7.1/web/pom.xml',
-      '../subgrup-prop7.1/web/src/main/resources/application.properties',
+      '../coursework/subgrup-prop7.1/web/pom.xml',
+      '../coursework/subgrup-prop7.1/web/src/main/resources/application.properties',
     ],
     php: ['../dev/projects/tenda-online/includes/observability.php'],
-    go: ['../joc_eda/web/backend-go/go.mod', '../joc_eda/web/backend-go/observability.go'],
+    go: [
+      '../coursework/joc_eda/web/backend-go/go.mod',
+      '../coursework/joc_eda/web/backend-go/observability.go',
+    ],
   };
 
   it('has SENTRY_DSN visible in compose file, Makefile, or stack-natural path', () => {
@@ -220,10 +236,13 @@ describe('every backend with needsSentry: true references SENTRY_DSN on disk', (
       const b = s.backend!;
       if (!b.needsSentry) continue;
       const sources: string[] = [];
-      if (b.composeFile) sources.push(resolve(ROOT, b.composeFile));
-      if (b.makefile) sources.push(resolve(ROOT, b.makefile));
-      const extras = STACK_EXTRA_PATHS[b.stack] ?? [];
-      for (const e of extras) sources.push(resolve(ROOT, e));
+      for (const candidate of [b.composeFile, b.makefile, ...(STACK_EXTRA_PATHS[b.stack] ?? [])]) {
+        if (!candidate) continue;
+        const resolved = candidate.startsWith('..')
+          ? resolveSiblingPath(candidate)
+          : resolve(ROOT, candidate);
+        if (resolved) sources.push(resolved);
+      }
       let referenced = false;
       let anyAccessible = false;
       for (const src of sources) {

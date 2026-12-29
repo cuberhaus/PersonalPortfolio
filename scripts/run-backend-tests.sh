@@ -16,6 +16,17 @@ PYTHON="${1:-python3}"
 PARENT="${2:-..}"
 FAIL=0
 
+resolve_sibling() {
+    local name="$1" candidate
+    for candidate in "$PARENT/$name" "$PARENT/coursework/$name" "$PARENT/hackathons/$name"; do
+        if [ -d "$candidate" ]; then
+            printf '%s\n' "$candidate"
+            return
+        fi
+    done
+    printf '%s\n' "$PARENT/$name"
+}
+
 # ---------------------------------------------------------------------------
 # run_pytest <dir> <test-path>
 #   Runs pytest in <dir>/<test-path>.
@@ -40,17 +51,17 @@ run_pytest() {
 }
 
 echo "=== Python backends (pytest) ==="
-run_pytest "$PARENT/projectA/web"              backend/test_app.py || FAIL=1
-run_pytest "$PARENT/desastresIA/web"           backend/test_app.py || FAIL=1
-run_pytest "$PARENT/projectA2/web"             backend/test_app.py || FAIL=1
-run_pytest "$PARENT/CAIM/web"                  backend/test_app.py || FAIL=1
-run_pytest "$PARENT/bitsXlaMarato/web/backend" test_app.py         || FAIL=1
-run_pytest "$PARENT/SBC_IA/web"                backend/test_app.py || FAIL=1
-run_pytest "$PARENT/TFG/backend"               test_main.py        || FAIL=1
+run_pytest "$(resolve_sibling projectA)/web"              backend/test_app.py || FAIL=1
+run_pytest "$(resolve_sibling desastresIA)/web"           backend/test_app.py || FAIL=1
+run_pytest "$(resolve_sibling projectA2)/web"             backend/test_app.py || FAIL=1
+run_pytest "$(resolve_sibling CAIM)/web"                  backend/test_app.py || FAIL=1
+run_pytest "$(resolve_sibling bitsXlaMarato)/web/backend" test_app.py         || FAIL=1
+run_pytest "$(resolve_sibling SBC_IA)/web"                backend/test_app.py || FAIL=1
+run_pytest "$(resolve_sibling TFG)/backend"               test_main.py        || FAIL=1
 
 echo ""
 echo "=== Django (Draculin) ==="
-DRACU_DIR="$PARENT/Draculin-Backend"
+DRACU_DIR="$(resolve_sibling Draculin-Backend)"
 if [ ! -d "$DRACU_DIR" ]; then
     echo "  SKIP: $DRACU_DIR not found"
 elif ! "$PYTHON" -c "import django" 2>/dev/null; then

@@ -105,18 +105,30 @@ if [[ ! -f "$REGISTRY_FILE" ]]; then
   exit 1
 fi
 
-# Splits a "../<repo>/<rest>" path into ($repo_abs, $file_relative_to_repo).
+# Resolve a sibling repo under the workspace root, coursework/, or hackathons/.
+_pp() {
+  local r="$1" candidate
+  for candidate in "$PORTFOLIO/../$r" "$PORTFOLIO/../coursework/$r" "$PORTFOLIO/../hackathons/$r"; do
+    if [[ -d "$candidate" ]]; then
+      (cd "$candidate" && pwd)
+      return
+    fi
+  done
+  echo ""
+}
+
+# Splits a "../<repo>/<rest>" (or "../<category>/<repo>/<rest>") path into ($repo_abs, $file_relative_to_repo).
 # Echoes "ABSDIR<TAB>FILE" or "<TAB>" when input is empty/null.
 _split_repo_path() {
   local rel="$1"
   if [[ -z "$rel" || "$rel" == "null" ]]; then
     printf "\t"; return
   fi
-  if [[ "$rel" =~ ^\.\./([^/]+)/(.+)$ ]]; then
+  if [[ "$rel" =~ ^\.\./((coursework|hackathons)/[^/]+|[^/]+)/(.+)$ ]]; then
     local repo="${BASH_REMATCH[1]}"
-    local file="${BASH_REMATCH[2]}"
+    local file="${BASH_REMATCH[3]}"
     local abs
-    abs="$(cd "${PORTFOLIO}/../${repo}" 2>/dev/null && pwd)" || abs=""
+    abs="$(cd "${PORTFOLIO}/../${repo}" 2>/dev/null && pwd)" || abs="$(_pp "${repo##*/}")"
     printf "%s\t%s" "$abs" "$file"
     return
   fi
@@ -148,7 +160,6 @@ while IFS="$_US" read -r _slug type display port compose_path makefile_path imag
 done < <(node "$PORTFOLIO/scripts/demo-registry.mjs" --orchestrators | tr '\t' "$_US")
 
 # Convenience: per-repo absolute paths used later (referenced by Makefile etc)
-_pp() { local r="$1"; cd "$PORTFOLIO/../$r" 2>/dev/null && pwd || echo ""; }
 TENDA_DIR="$(_pp dev/projects/tenda-online)"
 DRAC_DIR="$(_pp Draculin-Backend)"
 PROP_DIR="$(_pp subgrup-prop7.1)"
@@ -165,7 +176,8 @@ SBCIA_DIR="$(_pp SBC_IA)"
 PAR_DIR="$(_pp PAR)"
 ROB_DIR="$(_pp ROB)"
 FIB_DIR="$(_pp fib)"
-GRAFICS_DIR="$(cd "$PORTFOLIO/../fib/G/web" 2>/dev/null && pwd)" || GRAFICS_DIR=""
+GRAFICS_DIR=""
+[[ -n "$FIB_DIR" && -d "$FIB_DIR/G/web" ]] && GRAFICS_DIR="$FIB_DIR/G/web"
 
 # ── List mode: print "name:port" pairs (consumed by Makefile) ────────────
 if [[ "$STOP_MODE" == 0 ]] && [[ "${LIST_MODE:-0}" == 1 ]]; then
@@ -431,7 +443,7 @@ if [[ -f "${PROP_DIR}/Makefile" ]]; then
   sleep 2
   echo ""
 else
-  echo "==> PROP Web skipped (no ../subgrup-prop7.1/Makefile)"
+  echo "==> PROP Web skipped (no subgrup-prop7.1/Makefile)"
   echo ""
 fi
 

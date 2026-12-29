@@ -1,7 +1,11 @@
 [CmdletBinding()]
 param(
     [string]$PortfolioRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path,
-    [string]$CvRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..\..\cv')).Path
+    [string]$CvRoot = $(
+        $nested = Join-Path $PSScriptRoot '..\..\..\..\..\personal\cv'
+        if (Test-Path -LiteralPath $nested) { (Resolve-Path -LiteralPath $nested).Path }
+        else { (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\..\..\..\cv')).Path }
+    )
 )
 
 $ErrorActionPreference = 'Stop'
